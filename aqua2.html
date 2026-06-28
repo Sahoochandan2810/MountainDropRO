@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mountain Drop™ RO – Pure Water Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --primary:#0a3d35;--primary-light:#0e5248;--primary-dark:#061f1a;
+  --accent:#e07b2a;--accent2:#f5a623;--accent-dark:#c56010;
+  --teal:#2ab8a8;--teal-light:#7eded8;--teal-muted:#92cece;
+  --bg:#f0fafa;--bg2:#e3f4f4;--white:#fff;
+  --card:#fff;--border:#b2dada;--border2:#d0eaea;
+  --text:#0b3535;--text2:#1b5e5e;--text3:#3d7a7a;--text4:#6a9a9a;
+  --badge-bg:#fef3e2;--badge-text:#a0530e;
+  --nav:#061f1a;--footer:#040f0f;
+  --success:#1a7a4a;--danger:#c0392b;--warn:#e67e22;
+  --r:12px;--r2:20px;--r3:50px;
+  --shadow:0 4px 24px rgba(10,61,53,0.10);
+  --shadow2:0 2px 12px rgba(10,61,53,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
+.page{display:none;} .page.active{display:block;}
+::-webkit-scrollbar{width:6px;} ::-webkit-scrollbar-track{background:var(--bg2);} ::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px;}
+svg.icon{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:currentColor;flex-shrink:0;}
+
+/* ── NAVBAR ── */
+#navbar{background:var(--nav);position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.35);}
+.nav-inner{max-width:1260px;margin:0 auto;padding:0 2rem;height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.logo{display:flex;align-items:center;gap:.6rem;cursor:pointer;flex-shrink:0;}
+.logo-img-wrap{width:38px;height:38px;border-radius:50%;overflow:hidden;border:2px solid rgba(245,166,35,.4);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(42,184,168,.15);}
+.logo-img-wrap img{width:100%;height:100%;object-fit:cover;}
+.logo-img-placeholder{font-size:1.3rem;}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:900;color:var(--accent2);letter-spacing:.3px;white-space:nowrap;}
+.logo-text span{color:var(--teal-light);}
+.nav-links{display:flex;gap:.3rem;list-style:none;}
+.nav-links a{color:#a8e6df;font-weight:500;font-size:.9rem;padding:.5rem .9rem;border-radius:var(--r3);cursor:pointer;transition:all .2s;text-decoration:none;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent2);background:rgba(245,166,35,.1);}
+.nav-links a.nav-btn{background:var(--accent);color:#fff!important;font-weight:700;padding:.5rem 1.2rem;}
+.nav-links a.nav-btn:hover{background:var(--accent-dark);}
+.nav-search-wrap{position:relative;flex:1;max-width:240px;display:flex;align-items:center;}
+.nav-search-wrap input{width:100%;padding:.5rem .9rem .5rem 2.1rem;border-radius:var(--r3);border:1px solid rgba(126,222,216,.25);background:rgba(255,255,255,.06);color:#d6f5f1;font-size:.85rem;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.nav-search-wrap input::placeholder{color:#5ab8b0;}
+.nav-search-wrap input:focus{outline:none;background:rgba(255,255,255,.12);border-color:var(--teal);}
+.nav-search-wrap .nsi{position:absolute;left:.75rem;color:#5ab8b0;font-size:.85rem;pointer-events:none;}
+.nav-search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--white);border-radius:var(--r);box-shadow:0 10px 40px rgba(0,0,0,.25);max-height:340px;overflow-y:auto;display:none;z-index:1200;}
+.nav-search-results.open{display:block;}
+.nsr-item{display:flex;align-items:center;gap:.7rem;padding:.6rem .9rem;cursor:pointer;border-bottom:1px solid var(--border2);transition:background .15s;}
+.nsr-item:last-child{border-bottom:none;}
+.nsr-item:hover{background:var(--bg);}
+.nsr-thumb{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#e3f4f4,#b2dada);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;overflow:hidden;}
+.nsr-thumb img{width:100%;height:100%;object-fit:cover;}
+.nsr-name{font-size:.85rem;font-weight:600;color:var(--primary);}
+.nsr-price{font-size:.78rem;color:var(--accent);font-weight:700;}
+.nsr-empty{padding:1rem;text-align:center;color:var(--text4);font-size:.85rem;}
+.cart-icon{position:relative;cursor:pointer;color:#a8e6df;font-size:1.4rem;transition:color .2s;flex-shrink:0;}
+.cart-icon:hover{color:var(--accent2);}
+.cart-badge{position:absolute;top:-6px;right:-8px;background:var(--accent);color:#fff;font-size:.65rem;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:.3rem;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--teal-light);margin:5px 0;border-radius:2px;transition:all .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--nav);padding:1rem 2rem;border-bottom:1px solid rgba(126,222,216,.15);z-index:999;}
+.mobile-menu.open{display:block;}
+.mobile-menu a{display:block;color:#a8e6df;padding:.7rem .5rem;font-weight:500;cursor:pointer;border-bottom:1px solid rgba(126,222,216,.08);text-decoration:none;}
+.mobile-menu a:hover{color:var(--accent2);}
+.mobile-search{margin-bottom:.8rem;position:relative;}
+.mobile-search input{width:100%;padding:.6rem .9rem .6rem 2.1rem;border-radius:var(--r3);border:1px solid rgba(126,222,216,.25);background:rgba(255,255,255,.06);color:#d6f5f1;font-size:.88rem;font-family:'DM Sans',sans-serif;}
+.mobile-search .nsi{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:#5ab8b0;}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#061f1a 0%,#0a3d35 55%,#0e5248 100%);min-height:90vh;display:flex;align-items:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(42,184,168,.12) 0%,transparent 60%),radial-gradient(ellipse at 10% 80%,rgba(224,123,42,.06) 0%,transparent 50%);pointer-events:none;}
+.hero-grid{max-width:1260px;margin:0 auto;padding:5rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;width:100%;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(224,123,42,.15);border:1px solid rgba(224,123,42,.35);color:#f5c47a;font-size:.8rem;font-weight:700;padding:.4rem 1rem;border-radius:var(--r3);letter-spacing:.5px;margin-bottom:1.5rem;}
+.hero-badge::before{content:'⭐';}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.8vw,3.5rem);font-weight:900;color:#c8f0ee;line-height:1.15;margin-bottom:1.2rem;}
+.hero h1 em{font-style:normal;color:var(--accent2);}
+.hero-desc{color:#92cece;font-size:1.05rem;line-height:1.8;margin-bottom:2rem;max-width:480px;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:var(--accent);color:#fff;padding:.8rem 2rem;border-radius:var(--r3);font-weight:700;font-size:.92rem;border:none;cursor:pointer;transition:transform .2s,background .2s;box-shadow:0 4px 20px rgba(224,123,42,.4);text-decoration:none;display:inline-block;}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--teal-light);padding:.8rem 2rem;border-radius:var(--r3);font-weight:700;font-size:.92rem;border:2px solid rgba(126,222,216,.4);cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+.btn-outline:hover{background:rgba(126,222,216,.1);color:#b2f0ec;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem;}
+.hstat{text-align:center;padding:.8rem;background:rgba(42,184,168,.08);border:1px solid rgba(126,222,216,.15);border-radius:var(--r);}
+.hstat-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--accent2);}
+.hstat-label{font-size:.75rem;color:#7eded8;font-weight:500;}
+
+/* ── HERO SLIDESHOW ── */
+.hero-visual{display:flex;justify-content:center;align-items:center;position:relative;}
+.hero-slideshow{width:340px;height:340px;position:relative;border-radius:50%;overflow:hidden;border:2px solid rgba(126,222,216,.3);box-shadow:0 0 60px rgba(42,184,168,.25),0 0 120px rgba(42,184,168,.1);animation:float 4s ease-in-out infinite;background:radial-gradient(circle at 35% 35%,rgba(42,184,168,.2),rgba(10,61,53,.7));}
+.hero-slideshow .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease-in-out,transform 1.2s ease-in-out;transform:scale(1.08);}
+.hero-slideshow .slide.active{opacity:1;transform:scale(1);}
+.hero-slideshow .slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+.hero-slideshow .slide-default{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 35%,rgba(42,184,168,.2),rgba(10,61,53,.7));}
+.hero-slideshow .slide-default svg{width:55%;height:55%;filter:drop-shadow(0 0 30px rgba(42,184,168,.6));}
+.hero-slideshow-ring{position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid rgba(126,222,216,.2);animation:pulse-ring 3s ease-in-out infinite;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);}
+.hero-slideshow-ring2{width:400px;height:400px;animation-delay:.8s;}
+.slide-dots{display:flex;gap:.4rem;justify-content:center;margin-top:1rem;position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);}
+.slide-dot{width:7px;height:7px;border-radius:50%;background:rgba(126,222,216,.3);cursor:pointer;transition:all .3s;border:none;}
+.slide-dot.active{background:var(--accent2);width:20px;border-radius:4px;}
+.slide-counter{position:absolute;top:12px;right:12px;background:rgba(6,31,26,.7);color:var(--teal-light);font-size:.72rem;font-weight:700;padding:.3rem .65rem;border-radius:var(--r3);backdrop-filter:blur(8px);}
+@keyframes float{0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}}
+@keyframes pulse-ring{0%,100%{transform:scale(1) translate(-50%,-50%);opacity:.5} 50%{transform:scale(1.04) translate(-50%,-50%);opacity:.15}}
+
+/* ── AQUAGRAD BADGE GRAPHIC (used on Contact / Book Test hero) ── */
+.aquagrad-badge{display:flex;align-items:center;justify-content:center;gap:0;}
+.aquagrad-graphic{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3fd6c4,#0a3d35 70%);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 50px rgba(42,184,168,.3),inset 0 0 40px rgba(0,0,0,.25);margin:0 auto 1.2rem;border:2px solid rgba(126,222,216,.35);}
+.aquagrad-graphic svg{width:54%;height:54%;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3));}
+.aquagrad-graphic .ag-text{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.95rem;letter-spacing:1.5px;color:#fff3d6;text-transform:uppercase;}
+
+/* ── SALE BANNER ── */
+.sale-banner{background:linear-gradient(90deg,#e07b2a,#f5a623);text-align:center;padding:.9rem 2rem;}
+.sale-banner p{color:#fff;font-weight:800;font-size:1rem;letter-spacing:.3px;}
+.sale-banner span{color:#fff3b0;}
+
+/* ── SECTION COMMONS ── */
+section{padding:5rem 2rem;}
+.container{max-width:1260px;margin:0 auto;}
+.section-label{display:inline-block;background:var(--badge-bg);color:var(--badge-text);font-size:.75rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:.35rem 1rem;border-radius:var(--r3);margin-bottom:.8rem;border:1px solid #f5c47a;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:900;color:var(--primary);line-height:1.22;margin-bottom:1rem;}
+.section-sub{color:var(--text3);font-size:1rem;line-height:1.7;max-width:580px;}
+.text-center{text-align:center;}
+.section-title.centered,.section-sub.centered{margin-left:auto;margin-right:auto;}
+
+/* ── FEATURES ── */
+.features-bg{background:var(--white);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem;}
+.feat-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:2rem 1.5rem;transition:transform .25s,box-shadow .25s;}
+.feat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.feat-icon{width:60px;height:60px;background:linear-gradient(135deg,#e8f6f6,#c5eaea);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin:0 auto 1.2rem;border:1.5px solid var(--border);}
+.feat-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--primary);margin-bottom:.6rem;text-align:center;}
+.feat-card p{color:var(--text3);font-size:.88rem;line-height:1.65;text-align:center;}
+
+/* ── FILTER SECTION ── */
+.filter-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.filter-list{list-style:none;margin-top:1.5rem;}
+.filter-list li{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 0;border-bottom:1px solid var(--border);font-size:.95rem;color:var(--text2);font-weight:500;line-height:1.5;}
+.filter-list li:last-child{border-bottom:none;}
+.filter-list li .ico{font-size:1.2rem;flex-shrink:0;margin-top:2px;}
+.filter-card{background:linear-gradient(160deg,#e8f6f6,#c5eaea);border-radius:28px;padding:2rem 1.5rem;border:1.5px solid var(--border);display:flex;flex-direction:column;gap:.6rem;align-items:center;}
+.filter-card h3{font-family:'Playfair Display',serif;color:var(--primary);font-size:1rem;font-weight:700;margin-bottom:.5rem;text-align:center;}
+.fl{width:100%;padding:.45rem .9rem;border-radius:var(--r);font-size:.8rem;font-weight:700;text-align:center;letter-spacing:.3px;}
+.fl1{background:#fef3e2;color:#a0530e;} .fl2{background:#e8f6f6;color:#0b3d3d;} .fl3{background:#fdecea;color:#8b1a1a;} .fl4{background:#eaf6e0;color:#2a6016;} .fl5{background:#e6f0ff;color:#1a3a8b;} .fl6{background:#fff0e6;color:#8b4200;} .fl7{background:#e8e8ff;color:#3a1a8b;}
+
+/* ── STATS ── */
+.stats-bg{background:linear-gradient(135deg,#061f1a,#0a3d35);}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center;}
+.stat{padding:3rem 1.5rem;border-right:1px solid rgba(126,222,216,.15);}
+.stat:last-child{border-right:none;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--accent2);line-height:1;}
+.stat-lbl{color:#92cece;font-size:.85rem;font-weight:600;margin-top:.4rem;letter-spacing:.3px;}
+
+/* ── PRODUCTS ── */
+.products-bg{background:var(--bg);}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem;}
+.prod-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:transform .25s,box-shadow .25s;position:relative;}
+.prod-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.prod-img{height:200px;background:linear-gradient(135deg,#e3f4f4,#b2dada);display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden;}
+.prod-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.prod-img .prod-icon-fallback{position:relative;z-index:1;}
+.prod-badge{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;padding:.3rem .7rem;border-radius:var(--r3);z-index:2;}
+.prod-body{padding:1.5rem;}
+.prod-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:.4rem;}
+.prod-desc{color:var(--text3);font-size:.85rem;line-height:1.6;margin-bottom:1rem;}
+.prod-price{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;}
+.prod-price .now{font-size:1.3rem;font-weight:700;color:var(--accent);}
+.prod-price .was{font-size:.9rem;color:var(--text4);text-decoration:line-through;}
+.prod-price .save{font-size:.75rem;background:var(--badge-bg);color:var(--badge-text);padding:.2rem .6rem;border-radius:var(--r3);font-weight:700;}
+.prod-colors{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap;}
+.prod-colors .pc-label{font-size:.72rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-right:.2rem;}
+.color-dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);cursor:pointer;transition:all .15s;position:relative;flex-shrink:0;}
+.color-dot:hover{transform:scale(1.12);}
+.color-dot.active{border-color:var(--primary);box-shadow:0 0 0 2px rgba(10,61,53,.15);}
+.color-dot.active::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.4);}
+.prod-actions{display:flex;gap:.6rem;}
+.btn-cart{flex:1;background:var(--primary);color:#fff;border:none;padding:.7rem;border-radius:var(--r3);font-weight:600;font-size:.87rem;cursor:pointer;transition:background .2s;}
+.btn-cart:hover{background:var(--primary-light);}
+.btn-wish{width:40px;height:40px;background:var(--bg);border:1px solid var(--border);border-radius:50%;cursor:pointer;font-size:1.1rem;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.btn-wish:hover{background:#fdecea;border-color:#e08080;}
+
+/* ── SHOP SEARCH BAR ── */
+.shop-search-row{display:flex;gap:.8rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.shop-search-box{flex:1;min-width:220px;position:relative;display:flex;align-items:center;}
+.shop-search-box input{width:100%;padding:.8rem 1rem .8rem 2.6rem;border:1.5px solid var(--border);border-radius:var(--r3);font-family:'DM Sans',sans-serif;font-size:.92rem;background:var(--white);transition:border-color .2s;}
+.shop-search-box input:focus{outline:none;border-color:var(--teal);}
+.shop-search-box .ssi{position:absolute;left:1rem;color:var(--text3);}
+.shop-search-clear{position:absolute;right:.9rem;background:none;border:none;color:var(--text4);cursor:pointer;font-size:1.1rem;display:none;}
+
+/* ── TESTIMONIALS ── */
+.testi-bg{background:var(--white);border-top:1px solid var(--border2);}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem;}
+.testi-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:1.8rem;position:relative;}
+.testi-card::before{content:'❝';font-size:3rem;color:var(--teal-light);line-height:1;display:block;margin-bottom:.5rem;font-family:'Playfair Display',serif;opacity:.6;}
+.testi-text{color:var(--text2);font-size:.93rem;line-height:1.75;margin-bottom:1.2rem;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:.8rem;}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--primary));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;}
+.testi-name{font-weight:700;color:var(--primary);font-size:.9rem;}
+.testi-loc{color:var(--text3);font-size:.78rem;}
+.stars{color:var(--accent2);font-size:.85rem;margin-bottom:.5rem;}
+
+/* ── CONTACT ── */
+.contact-bg{background:var(--bg);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.contact-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:1.2rem 1.5rem;margin-bottom:1rem;display:flex;gap:.9rem;align-items:flex-start;}
+.contact-card .ci{font-size:1.3rem;flex-shrink:0;margin-top:2px;}
+.contact-card strong{display:block;color:var(--primary);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.2rem;}
+.contact-card p{color:var(--text2);font-size:.88rem;line-height:1.6;}
+.contact-card a{color:var(--accent);text-decoration:none;font-weight:600;}
+.contact-card a:hover{text-decoration:underline;}
+.contact-form{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;}
+.contact-form h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--primary);margin-bottom:1.5rem;}
+.contact-form .prefill-note{background:var(--badge-bg);border:1px solid #f5c47a;color:var(--badge-text);font-size:.85rem;font-weight:600;padding:.7rem 1rem;border-radius:var(--r);margin-bottom:1.2rem;display:none;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group{margin-bottom:1.2rem;}
+.form-group label{display:block;font-size:.82rem;font-weight:700;color:var(--text2);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.5px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.8rem 1rem;border:1.5px solid var(--border);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text);background:var(--bg);transition:border-color .2s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--teal);}
+.form-group textarea{resize:vertical;min-height:100px;}
+
+/* ── ABOUT ── */
+.about-hero{background:linear-gradient(135deg,#061f1a,#0a3d35);padding:5rem 2rem;text-align:center;}
+.about-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);color:#c8f0ee;font-weight:900;margin-bottom:1rem;}
+.about-hero p{color:#92cece;font-size:1.05rem;max-width:600px;margin:0 auto;}
+.about-story{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.about-img{background:linear-gradient(135deg,#e3f4f4,#b2dada);border-radius:var(--r2);height:380px;display:flex;align-items:center;justify-content:center;font-size:8rem;border:1.5px solid var(--border);}
+.about-text p{color:var(--text2);line-height:1.8;margin-bottom:1rem;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:3rem;}
+.team-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:2rem 1.2rem;text-align:center;transition:transform .25s,box-shadow .25s;}
+.team-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.team-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--primary));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin:0 auto 1rem;}
+.team-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--primary);}
+.team-role{color:var(--text3);font-size:.8rem;margin-top:.2rem;}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem;}
+.cert-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem;text-align:center;}
+.cert-card .cert-icon{font-size:2rem;margin-bottom:.5rem;}
+.cert-card p{font-size:.85rem;font-weight:600;color:var(--primary);}
+
+/* ── SERVICES ── */
+.services-hero{background:linear-gradient(135deg,#061f1a,#0a3d35);padding:5rem 2rem;text-align:center;}
+.services-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);color:#c8f0ee;font-weight:900;margin-bottom:1rem;}
+.services-hero p{color:#92cece;font-size:1.05rem;max-width:600px;margin:0 auto;}
+.service-cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem;}
+.service-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;transition:transform .25s,box-shadow .25s;}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.service-card .sico{font-size:2.5rem;margin-bottom:1rem;}
+.service-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--primary);margin-bottom:.6rem;}
+.service-card p{color:var(--text3);font-size:.88rem;line-height:1.7;margin-bottom:1.2rem;}
+.service-price{font-size:.85rem;font-weight:700;color:var(--accent);background:var(--badge-bg);padding:.4rem .9rem;border-radius:var(--r3);display:inline-block;}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:3rem;position:relative;}
+.step-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:2rem 1.5rem;text-align:center;position:relative;}
+.step-num{width:48px;height:48px;background:var(--primary);color:var(--accent2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;margin:0 auto 1rem;}
+.step-card h3{font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:.4rem;}
+.step-card p{color:var(--text3);font-size:.85rem;line-height:1.6;}
+
+/* ── SHOP ── */
+.shop-hero{background:linear-gradient(135deg,#061f1a,#0a3d35);padding:4rem 2rem;text-align:center;}
+.shop-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:#c8f0ee;font-weight:900;margin-bottom:1rem;}
+.shop-filters{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.filter-btn{background:var(--white);border:1.5px solid var(--border);color:var(--text2);padding:.5rem 1.2rem;border-radius:var(--r3);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.filter-btn.active,.filter-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.shop-layout{display:grid;grid-template-columns:260px 1fr;gap:2rem;}
+.shop-sidebar{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem;height:fit-content;position:sticky;top:90px;}
+.shop-sidebar h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);}
+.sidebar-filter{margin-bottom:1.5rem;}
+.sidebar-filter label{display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--text2);cursor:pointer;margin-bottom:.4rem;}
+.sidebar-filter input[type=checkbox]{accent-color:var(--teal);}
+.price-range{width:100%;accent-color:var(--teal);}
+
+/* ── CART ── */
+.cart-page{padding:3rem 2rem;background:var(--bg);min-height:60vh;}
+.cart-layout{display:grid;grid-template-columns:1fr 360px;gap:2rem;}
+.cart-items{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem;}
+.cart-items h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--primary);margin-bottom:1.5rem;}
+.cart-item{display:grid;grid-template-columns:80px 1fr auto;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border2);align-items:center;}
+.cart-item:last-child{border-bottom:none;}
+.cart-item-img{width:80px;height:80px;background:linear-gradient(135deg,#e3f4f4,#b2dada);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:2.2rem;border:1px solid var(--border);overflow:hidden;}
+.cart-item-img img{width:100%;height:100%;object-fit:cover;}
+.cart-item-name{font-weight:700;color:var(--primary);font-size:.95rem;margin-bottom:.3rem;}
+.cart-item-color{font-size:.78rem;color:var(--text3);margin-bottom:.3rem;display:flex;align-items:center;gap:.4rem;}
+.cart-item-color .ci-dot{width:12px;height:12px;border-radius:50%;border:1px solid var(--border);display:inline-block;}
+.cart-item-price{color:var(--accent);font-weight:700;}
+.qty-ctrl{display:flex;align-items:center;gap:.5rem;margin-top:.6rem;}
+.qty-btn{width:28px;height:28px;background:var(--bg);border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.qty-btn:hover{background:var(--primary);color:#fff;}
+.qty-num{font-weight:700;color:var(--primary);min-width:24px;text-align:center;}
+.cart-remove{background:none;border:none;color:var(--text4);font-size:1.3rem;cursor:pointer;transition:color .2s;}
+.cart-remove:hover{color:var(--danger);}
+.cart-summary{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem;height:fit-content;position:sticky;top:90px;}
+.cart-summary h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--primary);margin-bottom:1.5rem;}
+.summary-row{display:flex;justify-content:space-between;margin-bottom:.8rem;font-size:.9rem;}
+.summary-row.total{font-weight:700;font-size:1.05rem;color:var(--primary);padding-top:.8rem;border-top:2px solid var(--border);margin-top:.8rem;}
+.empty-cart{text-align:center;padding:4rem 2rem;}
+.empty-cart .ec-icon{font-size:4rem;margin-bottom:1rem;}
+.empty-cart p{color:var(--text3);margin-bottom:1.5rem;}
+.cart-enquire-note{background:linear-gradient(135deg,#e8f6f6,#d0eaea);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1.1rem;font-size:.83rem;color:var(--text2);line-height:1.6;margin-bottom:1.2rem;}
+
+/* ── ADMIN ── */
+.admin-wrapper{display:flex;min-height:100vh;}
+.admin-sidebar{width:240px;background:var(--nav);flex-shrink:0;padding:1.5rem 0;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.admin-logo{padding:0 1.5rem 1.5rem;border-bottom:1px solid rgba(126,222,216,.1);margin-bottom:1rem;}
+.admin-logo .logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--accent2);}
+.admin-logo .logo-sub{color:var(--teal-muted);font-size:.72rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase;}
+.admin-nav-item{display:flex;align-items:center;gap:.7rem;padding:.75rem 1.5rem;color:#a8e6df;font-weight:500;font-size:.88rem;cursor:pointer;transition:all .2s;border-left:3px solid transparent;}
+.admin-nav-item:hover{background:rgba(126,222,216,.08);color:var(--accent2);}
+.admin-nav-item.active{background:rgba(224,123,42,.1);color:var(--accent2);border-left-color:var(--accent);}
+.admin-nav-item .nav-icon{font-size:1.1rem;flex-shrink:0;}
+.admin-content{flex:1;background:var(--bg);padding:2rem;overflow-x:hidden;}
+.admin-panel{display:none;} .admin-panel.active{display:block;}
+.admin-header{margin-bottom:2rem;}
+.admin-header h1{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--primary);}
+.admin-header p{color:var(--text3);font-size:.9rem;margin-top:.3rem;}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;}
+.astat{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem;display:flex;align-items:center;gap:1rem;}
+.astat-icon{width:52px;height:52px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
+.astat-icon.green{background:#eaf6e0;} .astat-icon.blue{background:#e6f0ff;} .astat-icon.orange{background:#fef3e2;} .astat-icon.red{background:#fdecea;}
+.astat-data .num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--primary);}
+.astat-data .lbl{color:var(--text3);font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.orders-table-wrap{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;}
+.table-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.table-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--primary);}
+.search-input{padding:.55rem 1rem;border:1.5px solid var(--border);border-radius:var(--r3);font-size:.85rem;width:220px;font-family:'DM Sans',sans-serif;}
+.search-input:focus{outline:none;border-color:var(--teal);}
+table{width:100%;border-collapse:collapse;}
+th{padding:.9rem 1rem;text-align:left;font-size:.78rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;background:var(--bg);border-bottom:1px solid var(--border);}
+td{padding:.9rem 1rem;font-size:.88rem;color:var(--text2);border-bottom:1px solid var(--border2);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg);}
+.status-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .7rem;border-radius:var(--r3);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.status-badge.pending{background:#fef3e2;color:#a0530e;}
+.status-badge.confirmed{background:#e6f0ff;color:#1a3a8b;}
+.status-badge.shipped{background:#e8e8ff;color:#3a1a8b;}
+.status-badge.delivered{background:#eaf6e0;color:#2a6016;}
+.status-badge.cancelled{background:#fdecea;color:#8b1a1a;}
+.status-badge.completed{background:#eaf6e0;color:#2a6016;}
+.action-btn{background:none;border:1px solid var(--border);color:var(--text2);padding:.3rem .7rem;border-radius:var(--r);font-size:.78rem;cursor:pointer;transition:all .2s;margin-right:.3rem;}
+.action-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.action-btn.del:hover{background:var(--danger);border-color:var(--danger);}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:var(--r2);padding:2rem;max-width:500px;width:90%;max-height:90vh;overflow-y:auto;}
+.modal h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--primary);margin-bottom:1.5rem;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text3);}
+.modal-footer{display:flex;gap:.8rem;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border2);}
+select.status-select{padding:.4rem .7rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.85rem;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);}
+.admin-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#061f1a,#0a3d35);}
+.login-card{background:var(--white);border-radius:var(--r2);padding:3rem;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.login-card .login-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--primary);margin-bottom:.4rem;}
+.login-card .login-logo span{color:var(--teal);}
+.login-card .login-sub{color:var(--text3);font-size:.88rem;margin-bottom:2rem;}
+.login-err{background:#fdecea;color:#8b1a1a;padding:.7rem 1rem;border-radius:var(--r);font-size:.85rem;font-weight:600;margin-bottom:1rem;display:none;}
+.admin-topbar{background:var(--white);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+.admin-topbar .welcome{font-weight:600;color:var(--text2);font-size:.9rem;}
+.admin-topbar .logout-btn{background:none;border:1px solid var(--border);color:var(--text3);padding:.4rem .9rem;border-radius:var(--r3);font-size:.82rem;cursor:pointer;transition:all .2s;}
+.admin-topbar .logout-btn:hover{background:var(--danger);color:#fff;border-color:var(--danger);}
+.inventory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem;}
+.inv-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem;display:flex;gap:1rem;align-items:center;}
+.inv-img{width:60px;height:60px;background:linear-gradient(135deg,#e3f4f4,#b2dada);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;overflow:hidden;}
+.inv-img img{width:100%;height:100%;object-fit:cover;}
+.inv-info .inv-name{font-weight:700;color:var(--primary);font-size:.9rem;}
+.inv-info .inv-stock{font-size:.82rem;color:var(--text3);margin-top:.2rem;}
+.inv-stock-badge{display:inline-block;padding:.15rem .5rem;border-radius:var(--r3);font-size:.72rem;font-weight:700;}
+.in-stock{background:#eaf6e0;color:#2a6016;} .low-stock{background:#fef3e2;color:#a0530e;} .out-stock{background:#fdecea;color:#8b1a1a;}
+.chart-area{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem;margin-bottom:1.5rem;}
+.chart-area h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--primary);margin-bottom:1.2rem;}
+.bar-chart{display:flex;align-items:flex-end;gap:.5rem;height:140px;padding-top:.5rem;}
+.bar-wrap{display:flex;flex-direction:column;align-items:center;flex:1;gap:.3rem;}
+.bar{width:100%;border-radius:4px 4px 0 0;transition:opacity .2s;cursor:pointer;min-width:20px;}
+.bar:hover{opacity:.8;}
+.bar-wrap span{font-size:.7rem;color:var(--text3);font-weight:600;}
+.notification-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block;margin-left:.3rem;}
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--primary);color:#fff;padding:.9rem 1.5rem;border-radius:var(--r2);font-weight:600;font-size:.9rem;z-index:9999;transform:translateX(150%);transition:transform .3s;max-width:340px;}
+.toast.show{transform:translateX(0);}
+.toast.success{background:var(--success);} .toast.error{background:var(--danger);}
+.wa-float{position:fixed;bottom:2rem;right:2rem;background:#25d366;color:#fff;padding:.7rem 1.3rem;border-radius:var(--r3);font-weight:700;font-size:.88rem;text-decoration:none;display:flex;align-items:center;gap:.5rem;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:900;transition:transform .2s;}
+.wa-float:hover{transform:scale(1.05);}
+.wa-float svg{width:1.1em;height:1.1em;}
+
+/* ── IMAGE UPLOAD ADMIN STYLES ── */
+.img-upload-zone{border:2px dashed var(--border);border-radius:var(--r2);padding:1.5rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg);position:relative;overflow:hidden;}
+.img-upload-zone:hover{border-color:var(--teal);background:rgba(42,184,168,.05);}
+.img-upload-zone.has-image{border-style:solid;border-color:var(--teal);}
+.img-upload-zone .upload-icon{font-size:2rem;margin-bottom:.5rem;display:block;}
+.img-upload-zone p{font-size:.82rem;color:var(--text3);}
+.img-upload-zone .preview-img{width:100%;max-height:150px;object-fit:cover;border-radius:var(--r);margin-top:.5rem;display:none;}
+.img-upload-zone.has-image .preview-img{display:block;}
+.img-upload-zone.has-image .upload-hint{display:none;}
+.img-upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+
+/* ── IMAGE TAB SWITCHER ── */
+.img-tab-btn{padding:.4rem 1rem;border-radius:20px;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s;border:1.5px solid var(--border);}
+.img-tab-btn.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+.img-tab-btn:not(.active){background:var(--white);color:var(--text2);}
+.url-preview-img{width:100%;max-height:160px;object-fit:cover;border-radius:var(--r2);margin-top:.6rem;border:1px solid var(--border);display:none;}
+.url-input-wrap{position:relative;}
+.url-input-wrap input{padding-right:2.5rem;}
+.url-clear-btn{position:absolute;right:.7rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text4);font-size:1rem;display:none;}
+.img-source-hint{background:linear-gradient(135deg,#e8f6f6,#d0eaea);border:1px solid var(--border);border-radius:var(--r);padding:.8rem 1rem;margin-top:.6rem;font-size:.8rem;color:var(--text2);line-height:1.6;}
+.img-source-hint a{color:var(--accent);font-weight:700;text-decoration:none;}
+.img-source-hint a:hover{text-decoration:underline;}
+
+.hero-slides-admin{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin-top:1rem;}
+.slide-thumb{position:relative;border-radius:var(--r);overflow:hidden;border:2px solid var(--border);aspect-ratio:1;background:var(--bg2);display:flex;align-items:center;justify-content:center;}
+.slide-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;}
+.slide-thumb .slide-remove{position:absolute;top:4px;right:4px;background:rgba(192,57,43,.9);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.slide-thumb .slide-label{position:absolute;bottom:0;left:0;right:0;background:rgba(6,31,26,.8);color:var(--teal-light);font-size:.65rem;padding:.2rem .4rem;text-align:center;}
+.slide-add-btn{border:2px dashed var(--border);border-radius:var(--r);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;background:var(--bg);position:relative;overflow:hidden;}
+.slide-add-btn:hover{border-color:var(--teal);background:rgba(42,184,168,.05);}
+.slide-add-btn span{font-size:1.8rem;display:block;}
+.slide-add-btn p{font-size:.72rem;color:var(--text3);}
+.slide-add-btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+
+/* ── HERO SLIDE PREVIEW (fit-check before adding) ── */
+.slide-fit-preview-wrap{margin-top:.8rem;display:none;}
+.slide-fit-preview-wrap.show{display:block;}
+.slide-fit-preview-circle{width:140px;height:140px;border-radius:50%;overflow:hidden;border:2px solid var(--teal);margin:0 auto .6rem;background:var(--bg2);}
+.slide-fit-preview-circle img{width:100%;height:100%;object-fit:cover;object-position:center;}
+.fit-toggle-row{display:flex;gap:.5rem;justify-content:center;margin-bottom:.6rem;}
+.fit-toggle-btn{font-size:.75rem;font-weight:700;padding:.3rem .8rem;border-radius:var(--r3);border:1.5px solid var(--border);background:var(--white);color:var(--text2);cursor:pointer;}
+.fit-toggle-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.slide-fit-hint{text-align:center;font-size:.78rem;color:var(--text3);}
+
+/* ── HERO SLIDE URL ADD ── */
+.slide-url-form{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:1.2rem 1.5rem;margin-bottom:1rem;}
+.slide-url-form h4{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--primary);margin-bottom:.8rem;}
+.slide-url-row{display:flex;gap:.6rem;align-items:center;}
+.slide-url-row input{flex:1;padding:.7rem 1rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.88rem;font-family:'DM Sans',sans-serif;}
+.slide-url-row input:focus{outline:none;border-color:var(--teal);}
+.slide-url-row button{background:var(--teal);color:#fff;border:none;padding:.7rem 1.2rem;border-radius:var(--r);font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap;}
+.slide-url-row button:hover{background:var(--primary);}
+
+.logo-upload-section{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;margin-bottom:1.5rem;}
+.logo-upload-section h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:1.2rem;padding-bottom:.8rem;border-bottom:1px solid var(--border2);}
+.logo-preview-row{display:flex;align-items:center;gap:1.5rem;margin-top:1rem;flex-wrap:wrap;}
+.logo-current{width:80px;height:80px;border-radius:50%;overflow:hidden;border:3px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:2rem;}
+.logo-current img{width:100%;height:100%;object-fit:cover;}
+
+/* ── SHARED STORAGE NOTICE ── */
+.storage-notice{background:linear-gradient(135deg,#eaf6f6,#d0eaea);border:1px solid var(--border);border-radius:var(--r2);padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:flex-start;margin-bottom:1.5rem;}
+.storage-notice.url-mode{background:linear-gradient(135deg,#eaf6e0,#d0f0d8);border-color:#a8d8b0;}
+
+/* ── ACTIVITY LOG ── */
+.log-entry{display:flex;align-items:flex-start;gap:.8rem;padding:.75rem 1rem;border-bottom:1px solid var(--border2);transition:background .15s;}
+.log-entry:hover{background:var(--bg);}
+.log-entry:last-child{border-bottom:none;}
+.log-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.log-dot.info{background:var(--teal);}
+.log-dot.success{background:var(--success);}
+.log-dot.warning{background:var(--warn);}
+.log-dot.danger{background:var(--danger);}
+.log-body{flex:1;}
+.log-action{font-size:.87rem;font-weight:600;color:var(--text2);}
+.log-meta{font-size:.76rem;color:var(--text4);margin-top:.15rem;}
+.log-time{font-size:.76rem;color:var(--text4);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.log-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;}
+.log-filter-btn{background:var(--bg);border:1.5px solid var(--border);color:var(--text3);padding:.3rem .8rem;border-radius:var(--r3);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.log-filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.log-empty{text-align:center;padding:3rem;color:var(--text4);}
+
+/* ── PRODUCT COLOR VARIANTS ADMIN ── */
+.variant-row{display:grid;grid-template-columns:80px 1fr auto;gap:.7rem;align-items:start;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);padding:.7rem;margin-bottom:.6rem;}
+.variant-row input[type=color]{width:48px;height:38px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;padding:2px;background:var(--white);}
+.variant-row input[type=text],.variant-row input[type=url]{padding:.6rem .8rem;border:1.5px solid var(--border);border-radius:8px;font-size:.85rem;font-family:'DM Sans',sans-serif;width:100%;}
+.variant-remove-btn{background:none;border:1px solid var(--border);color:var(--danger);border-radius:8px;padding:.5rem .7rem;cursor:pointer;font-size:.8rem;height:38px;}
+.variant-remove-btn:hover{background:var(--danger);color:#fff;}
+.add-variant-btn{background:var(--teal);color:#fff;border:none;padding:.6rem 1.1rem;border-radius:var(--r3);font-weight:700;font-size:.83rem;cursor:pointer;margin-top:.4rem;}
+.add-variant-btn:hover{background:var(--primary);}
+.variants-section-label{font-size:.78rem;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem;display:block;}
+.variant-main-row{display:flex;gap:.5rem;align-items:center;}
+.variant-img-row{margin-top:.5rem;}
+.variant-img-tabs{display:flex;gap:.4rem;margin-bottom:.4rem;}
+.variant-img-tab-btn{padding:.25rem .65rem;border-radius:14px;font-size:.72rem;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--text3);}
+.variant-img-tab-btn.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+.variant-img-url-wrap{display:flex;gap:.4rem;align-items:center;}
+.variant-img-preview{width:38px;height:38px;border-radius:8px;object-fit:cover;border:1.5px solid var(--border);flex-shrink:0;display:none;}
+.variant-img-upload-zone{border:1.5px dashed var(--border);border-radius:8px;padding:.5rem .7rem;font-size:.76rem;color:var(--text3);cursor:pointer;position:relative;text-align:center;background:var(--white);}
+.variant-img-upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.variant-img-upload-zone.has-image{border-style:solid;border-color:var(--teal);}
+
+/* ── SITE INFO ADMIN PANEL ── */
+.siteinfo-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.siteinfo-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:1.8rem;margin-bottom:1.5rem;}
+.siteinfo-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--primary);margin-bottom:1.2rem;padding-bottom:.7rem;border-bottom:1px solid var(--border2);}
+.siteinfo-card .full{grid-column:1/-1;}
+
+/* ── FOOTER ── */
+footer{background:var(--footer);padding:3.5rem 2rem 2rem;}
+.footer-inner{max-width:1260px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand .logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--accent2);display:block;margin-bottom:.8rem;cursor:pointer;}
+.footer-brand .logo span{color:var(--teal-light);}
+.footer-brand p{color:#5ab8b0;font-size:.85rem;line-height:1.7;}
+.footer-col h4{color:#c8f0ee;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.2rem;}
+.footer-col a{display:block;color:#5ab8b0;font-size:.85rem;text-decoration:none;margin-bottom:.6rem;transition:color .2s;cursor:pointer;}
+.footer-col a:hover{color:var(--accent2);}
+.social-row{display:flex;gap:.7rem;margin-top:1.2rem;flex-wrap:wrap;}
+.social-link{display:flex;align-items:center;justify-content:center;width:42px;height:42px;color:#c8f0ee;text-decoration:none;border-radius:50%;border:1px solid rgba(126,222,216,.25);background:rgba(126,222,216,.06);transition:all .25s;}
+.social-link svg{width:19px;height:19px;}
+.social-link:hover{transform:translateY(-3px);border-color:transparent;}
+.social-link.sl-facebook:hover{background:#1877f2;color:#fff;}
+.social-link.sl-instagram:hover{background:radial-gradient(circle at 30% 110%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);color:#fff;}
+.social-link.sl-youtube:hover{background:#ff0000;color:#fff;}
+.social-link.sl-whatsapp:hover{background:#25d366;color:#fff;}
+.footer-bottom{border-top:1px solid rgba(126,222,216,.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{color:#3d7a7a;font-size:.8rem;}
+.footer-bottom a{color:#5ab8b0;text-decoration:none;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .shop-layout{grid-template-columns:1fr;}
+  .shop-sidebar{position:static;}
+  .admin-stats{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .stat{border-right:none;border-bottom:1px solid rgba(126,222,216,.15);}
+  .admin-sidebar{width:200px;}
+  .siteinfo-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .hero-grid,.filter-wrap,.about-grid,.contact-grid,.cart-layout{grid-template-columns:1fr;}
+  .hero-visual{order:-1;}
+  .filter-wrap .filter-card{order:-1;}
+  nav .nav-links,.nav-search-wrap{display:none;}
+  .hamburger{display:block;}
+  .footer-grid{grid-template-columns:1fr;}
+  .admin-wrapper{flex-direction:column;}
+  .admin-sidebar{width:100%;height:auto;position:static;}
+  .admin-stats{grid-template-columns:repeat(2,1fr);}
+  .form-row{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:1fr;}
+  .hero-slideshow{width:260px;height:260px;}
+  .hero-slideshow-ring{width:285px;height:285px;}
+  .hero-slideshow-ring2{width:315px;height:315px;}
+  .variant-row{grid-template-columns:1fr;}
+  .variant-remove-btn{width:fit-content;}
+}
+@media(max-width:480px){
+  .admin-stats{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:1fr;}
+  .cart-layout{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- NAVBAR -->
+<header id="navbar">
+<nav class="nav-inner">
+  <div class="logo" onclick="navigate('home')">
+    <div class="logo-img-wrap" id="nav-logo-wrap">
+      <span class="logo-img-placeholder" id="nav-logo-placeholder">💧</span>
+      <img id="nav-logo-img" src="" alt="Logo" style="display:none;">
+    </div>
+    <span class="logo-text">Mountain Drop<span>™ RO</span></span>
+  </div>
+  <div class="nav-search-wrap">
+    <span class="nsi">🔍</span>
+    <input type="text" id="nav-search-input" placeholder="Search products..." oninput="navSearchInput(this.value)" onfocus="navSearchInput(this.value)">
+    <div class="nav-search-results" id="nav-search-results"></div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="navigate('home')" class="active" data-page="home">Home</a></li>
+    <li><a onclick="navigate('about')" data-page="about">About Us</a></li>
+    <li><a onclick="navigate('services')" data-page="services">Services</a></li>
+    <li><a onclick="navigate('shop')" data-page="shop">Shop</a></li>
+    <li><a onclick="navigate('contact')" data-page="contact">Contact</a></li>
+    <li><a onclick="navigate('contact')" class="nav-btn" data-page="contact">Book Free Test</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <div class="cart-icon" onclick="navigate('cart')">🛒<span class="cart-badge" id="cart-count">0</span></div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-search">
+    <span class="nsi">🔍</span>
+    <input type="text" placeholder="Search products..." oninput="navSearchInput(this.value,true)">
+  </div>
+  <div class="nav-search-results" id="nav-search-results-mobile" style="position:static;margin-bottom:.8rem;"></div>
+  <a onclick="navigate('home');toggleMenu()">Home</a>
+  <a onclick="navigate('about');toggleMenu()">About Us</a>
+  <a onclick="navigate('services');toggleMenu()">Services</a>
+  <a onclick="navigate('shop');toggleMenu()">Shop</a>
+  <a onclick="navigate('contact');toggleMenu()">Contact</a>
+  <a onclick="navigate('cart');toggleMenu()">Cart 🛒</a>
+</div>
+</header>
+
+<!-- ═══════ HOME ═══════ -->
+<div id="page-home" class="page active">
+<section class="hero">
+<div class="hero-grid">
+  <div>
+    <div class="hero-badge">Free Water Testing & 3-Day Trial at Home</div>
+    <h1>Mountain Drop™ RO –<br/><em>Trusted Clean Water</em><br/>Solutions</h1>
+    <p class="hero-desc">Delivering ultra-pure, mineral-balanced water through advanced 7-stage RO filtration — because your family deserves nothing less than the best.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="navigate('contact')">Book Free Test</button>
+      <button class="btn-outline" onclick="navigate('about')">Our Story</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num">10k+</div><div class="hstat-label">Customers</div></div>
+      <div class="hstat"><div class="hstat-num">8+</div><div class="hstat-label">Centers</div></div>
+      <div class="hstat"><div class="hstat-num">99.9%</div><div class="hstat-label">Purity</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div style="position:relative;display:inline-block;">
+      <div class="hero-slideshow-ring hero-slideshow-ring2"></div>
+      <div class="hero-slideshow-ring"></div>
+      <div class="hero-slideshow" id="hero-slideshow"></div>
+      <div class="slide-dots" id="slide-dots"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="sale-banner"><p>🔥 <span>Sale is Live</span> – Upto <span>30% Off</span> on All RO Purifiers! Limited Time Only. &nbsp;|&nbsp; Free Installation on Orders Above ₹15,000</p></div>
+
+<section class="features-bg">
+<div class="container">
+  <div class="filter-wrap">
+    <div>
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">7-Stage Multi-Layer Filtration Technology</h2>
+      <p class="section-sub" style="font-style:italic;color:var(--primary);font-family:'Playfair Display',serif;font-size:1.1rem;">Powerful Filtration. Pure Refreshment.</p>
+      <p style="color:var(--text3);margin-top:.6rem;line-height:1.8;font-size:.95rem;">Clean water starts here. Our advanced cartridge uses <strong style="color:var(--accent)">7 precision layers</strong> to eliminate every impurity and deliver the cleanest, healthiest water to your family every single day.</p>
+      <ul class="filter-list">
+        <li><span class="ico">🛡️</span><span><strong>Bacteria, Heavy Metals, Algae</strong> – complete microbial protection from day one</span></li>
+        <li><span class="ico">🌿</span><span><strong>Chlorine, VOCs, Pesticides, Odors</strong> – removes all harmful chemical compounds</span></li>
+        <li><span class="ico">⚙️</span><span><strong>Iron & Sulfur Elimination</strong> – no more rotten egg smell, ever</span></li>
+        <li><span class="ico">🚫</span><span><strong>Lead & Chloramine Blocking</strong> – toxic metal absorption layers protect your health</span></li>
+        <li><span class="ico">⚖️</span><span><strong>Natural pH Balancing</strong> with Calcite for perfect mineral harmony</span></li>
+        <li><span class="ico">💎</span><span><strong>Mineral Infusion Stage</strong> – adds essential minerals back for great taste</span></li>
+      </ul>
+    </div>
+    <div style="display:flex;justify-content:center;">
+      <div class="filter-card" style="width:260px;">
+        <div style="font-size:3rem;margin-bottom:.5rem;">🧪</div>
+        <h3>7-Stage Filtration System</h3>
+        <div class="fl fl1">Stage 1 – Sediment Pre-Filter</div>
+        <div class="fl fl2">Stage 2 – Activated Carbon</div>
+        <div class="fl fl3">Stage 3 – RO Membrane</div>
+        <div class="fl fl4">Stage 4 – UV Sterilization</div>
+        <div class="fl fl5">Stage 5 – Post Carbon</div>
+        <div class="fl fl6">Stage 6 – Alkaline / pH Balance</div>
+        <div class="fl fl7">Stage 7 – Mineral Infusion</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section style="background:var(--bg);">
+<div class="container">
+  <div class="text-center" style="margin-bottom:1rem;">
+    <span class="section-label">Our Advantages</span>
+    <h2 class="section-title centered">Mountain Drop™ – A Trusted Name<br/>in the RO Industry</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon">🔬</div><h3>Advanced 7-Stage Filtration</h3><p>Ultra-pure, great-tasting water by removing bacteria, heavy metals, chlorine, and more through seven precision layers.</p></div>
+    <div class="feat-card"><div class="feat-icon">🏠</div><h3>Doorstep Service You Can Count On</h3><p>Fast, reliable, professional support right at your home whenever you need it. No waiting, no hassle, guaranteed.</p></div>
+    <div class="feat-card"><div class="feat-icon">🔧</div><h3>Long-Lasting Quality Components</h3><p>Built to perform with durable, high-grade materials ensuring longer filter life and fewer replacements over time.</p></div>
+    <div class="feat-card"><div class="feat-icon">🏔️</div><h3>Mineral-Rich, pH-Balanced Output</h3><p>Inspired by mountain springs – water that's clean, healthy, and perfectly balanced for everyday drinking.</p></div>
+    <div class="feat-card"><div class="feat-icon">📞</div><h3>24/7 Customer Support</h3><p>Our team is always available to help with installations, maintenance, or any water quality concerns you may have.</p></div>
+    <div class="feat-card"><div class="feat-icon">🏆</div><h3>ISI & ISO Certified</h3><p>All our products meet the highest Indian and international quality standards, certified by trusted regulatory bodies.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="stats-bg">
+<div class="container">
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">10k+</div><div class="stat-lbl">Happy Customers</div></div>
+    <div class="stat"><div class="stat-num">9k+</div><div class="stat-lbl">Services Completed</div></div>
+    <div class="stat"><div class="stat-num">8+</div><div class="stat-lbl">Service Centers</div></div>
+    <div class="stat"><div class="stat-num">99.9%</div><div class="stat-lbl">Water Purity Rate</div></div>
+  </div>
+</div>
+</section>
+
+<section class="products-bg">
+<div class="container">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1rem;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <span class="section-label">Best Sellers</span>
+      <h2 class="section-title">Our Popular Products</h2>
+    </div>
+    <button class="btn-outline" style="border-color:var(--border);color:var(--text2);" onclick="navigate('shop')">View All Products →</button>
+  </div>
+  <div class="prod-grid" id="home-products"></div>
+</div>
+</section>
+
+<section class="testi-bg">
+<div class="container">
+  <div class="text-center" style="margin-bottom:1rem;">
+    <span class="section-label">Happy Customers</span>
+    <h2 class="section-title centered">What Our Customers Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"The water quality has transformed dramatically. My family loves drinking water again – no odor, no bad taste. The installation team was professional and quick!"</p><div class="testi-author"><div class="testi-avatar">RS</div><div><div class="testi-name">Rajesh Sharma</div><div class="testi-loc">📍 Mohali, Punjab</div></div></div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"Excellent service from start to finish. The free water test showed high TDS levels we didn't know about. Mountain Drop installed same day – phenomenal!"</p><div class="testi-author"><div class="testi-avatar">PK</div><div><div class="testi-name">Priya Kaur</div><div class="testi-loc">📍 Chandigarh</div></div></div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"Best RO brand in the region. After 2 years, still working perfectly. The AMC plan is worth every rupee. Highly recommend to everyone in Punjab."</p><div class="testi-author"><div class="testi-avatar">AM</div><div><div class="testi-name">Amrit Mehta</div><div class="testi-loc">📍 SAS Nagar</div></div></div></div>
+  </div>
+</div>
+</section>
+</div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<div id="page-about" class="page">
+<div class="about-hero">
+  <div class="container">
+    <span class="section-label" style="background:rgba(224,123,42,.15);border-color:rgba(224,123,42,.3);color:#f5c47a;">Our Story</span>
+    <h1>Purity Is Our Promise</h1>
+    <p>Born in Punjab, trusted across North India — Mountain Drop™ brings the clarity of mountain springs to every home.</p>
+  </div>
+</div>
+<section class="about-story">
+<div class="container">
+  <div class="about-grid">
+    <div class="about-img">🏔️</div>
+    <div class="about-text">
+      <span class="section-label">Who We Are</span>
+      <h2 class="section-title">Driven by a Mission to Deliver Clean Water</h2>
+      <p>Founded in the heart of Punjab, Mountain Drop™ RO was born from a simple but powerful idea — every Indian family deserves access to clean, safe drinking water without compromise.</p>
+      <p>Over the years, we have grown from a small service centre in Mohali to a trusted brand serving thousands of families across Punjab, Haryana, and beyond.</p>
+      <p>Led by <strong>Manjit Arora</strong> and a team of passionate water treatment engineers, we combine cutting-edge RO technology with old-fashioned values of honesty and service excellence.</p>
+      <div style="display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap;">
+        <div style="text-align:center;padding:1rem 1.5rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);"><div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--accent2);">2015</div><div style="font-size:.8rem;color:var(--text3);font-weight:600;">Year Founded</div></div>
+        <div style="text-align:center;padding:1rem 1.5rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);"><div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--accent2);">10k+</div><div style="font-size:.8rem;color:var(--text3);font-weight:600;">Families Served</div></div>
+        <div style="text-align:center;padding:1rem 1.5rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);"><div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--accent2);">8+</div><div style="font-size:.8rem;color:var(--text3);font-weight:600;">Service Centers</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<section style="background:var(--bg);">
+<div class="container">
+  <div class="text-center" style="margin-bottom:1rem;"><span class="section-label">Our People</span><h2 class="section-title centered">Meet the Team</h2></div>
+  <div class="team-grid">
+    <div class="team-card"><div class="team-avatar">MA</div><div class="team-name">Manjit Arora</div><div class="team-role">Founder & CEO</div></div>
+    <div class="team-card"><div class="team-avatar">RK</div><div class="team-name">Rajinder Kaur</div><div class="team-role">Head of Operations</div></div>
+    <div class="team-card"><div class="team-avatar">VS</div><div class="team-name">Vikram Singh</div><div class="team-role">Lead Technician</div></div>
+    <div class="team-card"><div class="team-avatar">AS</div><div class="team-name">Amandeep Sandhu</div><div class="team-role">Quality Assurance</div></div>
+    <div class="team-card"><div class="team-avatar">PB</div><div class="team-name">Preet Bhatia</div><div class="team-role">Customer Relations</div></div>
+  </div>
+</div>
+</section>
+<section style="background:var(--white);border-top:1px solid var(--border2);">
+<div class="container">
+  <div class="text-center" style="margin-bottom:1rem;"><span class="section-label">Certified Quality</span><h2 class="section-title centered">Our Certifications & Standards</h2></div>
+  <div class="cert-grid">
+    <div class="cert-card"><div class="cert-icon">🏆</div><p>ISI Certified Products</p></div>
+    <div class="cert-card"><div class="cert-icon">✅</div><p>ISO 9001:2015</p></div>
+    <div class="cert-card"><div class="cert-icon">🔬</div><p>NSF/ANSI Compliant</p></div>
+    <div class="cert-card"><div class="cert-icon">💧</div><p>WHO Water Standards</p></div>
+    <div class="cert-card"><div class="cert-icon">🌱</div><p>Eco-Friendly Certified</p></div>
+  </div>
+</div>
+</section>
+</div>
+
+<!-- ═══════ SERVICES ═══════ -->
+<div id="page-services" class="page">
+<div class="services-hero">
+  <div class="container">
+    <span class="section-label" style="background:rgba(224,123,42,.15);border-color:rgba(224,123,42,.3);color:#f5c47a;">What We Offer</span>
+    <h1>Complete Water Care Solutions</h1>
+    <p>From installation to annual maintenance, we're your trusted partner for every water purification need.</p>
+  </div>
+</div>
+<section style="background:var(--white);">
+<div class="container">
+  <div class="text-center" style="margin-bottom:1rem;"><span class="section-label">Our Services</span><h2 class="section-title centered">Everything You Need, Delivered to Your Door</h2></div>
+  <div class="service-cards-grid">
+    <div class="service-card"><div class="sico">🔧</div><h3>RO Installation</h3><p>Professional, same-day installation by certified technicians.</p><span class="service-price">Starting ₹499</span></div>
+    <div class="service-card"><div class="sico">🔄</div><h3>Annual Maintenance Contract</h3><p>Yearly AMC plans covering unlimited service calls, filter replacements, and priority support.</p><span class="service-price">₹1,499/year</span></div>
+    <div class="service-card"><div class="sico">🧪</div><h3>Free Water Testing</h3><p>Comprehensive TDS, pH, hardness, and contamination testing. Get a detailed report in 30 minutes.</p><span class="service-price">FREE</span></div>
+    <div class="service-card"><div class="sico">🔁</div><h3>Filter Replacement</h3><p>Genuine Mountain Drop™ filter cartridges replaced by our technicians.</p><span class="service-price">Starting ₹299</span></div>
+    <div class="service-card"><div class="sico">🆘</div><h3>Emergency Repair</h3><p>24-hour emergency response for leaks, motor failures, or sudden quality issues.</p><span class="service-price">₹200 visit charge</span></div>
+    <div class="service-card"><div class="sico">🏢</div><h3>Commercial Solutions</h3><p>High-capacity industrial RO systems for offices, restaurants, schools, and factories.</p><span class="service-price">Custom Quote</span></div>
+  </div>
+</div>
+</section>
+<section style="background:var(--bg);">
+<div class="container">
+  <div class="text-center" style="margin-bottom:1rem;"><span class="section-label">How It Works</span><h2 class="section-title centered">Our Simple 4-Step Process</h2></div>
+  <div class="process-steps">
+    <div class="step-card"><div class="step-num">1</div><h3>Book Appointment</h3><p>Call, WhatsApp, or fill our online form to schedule a free water test at your home.</p></div>
+    <div class="step-card"><div class="step-num">2</div><h3>Free Water Test</h3><p>Our technician visits, tests your water, and presents a detailed quality report.</p></div>
+    <div class="step-card"><div class="step-num">3</div><h3>Choose Your System</h3><p>We suggest the right RO model for your water type and family size.</p></div>
+    <div class="step-card"><div class="step-num">4</div><h3>Same-Day Install</h3><p>Installation is completed on the same visit. We test output quality before leaving.</p></div>
+  </div>
+</div>
+</section>
+</div>
+
+<!-- ═══════ SHOP ═══════ -->
+<div id="page-shop" class="page">
+<div class="shop-hero">
+  <div class="container">
+    <span class="section-label" style="background:rgba(224,123,42,.15);border-color:rgba(224,123,42,.3);color:#f5c47a;">Our Products</span>
+    <h1>Mountain Drop™ Product Range</h1>
+    <p style="color:#92cece;margin-top:.8rem;">Premium RO purifiers, filters, and accessories for every home and budget.</p>
+  </div>
+</div>
+<section style="background:var(--bg);padding:3rem 2rem;">
+<div class="container">
+  <div class="shop-search-row">
+    <div class="shop-search-box">
+      <span class="ssi">🔍</span>
+      <input type="text" id="shop-search-input" placeholder="Search products by name, category, or feature..." oninput="filterShop()">
+      <button class="shop-search-clear" id="shop-search-clear" onclick="clearShopSearch()">✕</button>
+    </div>
+  </div>
+  <div class="shop-layout">
+    <div class="shop-sidebar">
+      <h3>Filter Products</h3>
+      <div class="sidebar-filter">
+        <p style="font-size:.8rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.6rem;">Category</p>
+        <label><input type="checkbox" checked id="cat-ro" onchange="filterShop()"> RO Purifiers</label>
+        <label><input type="checkbox" checked id="cat-uv" onchange="filterShop()"> UV Systems</label>
+        <label><input type="checkbox" checked id="cat-filter" onchange="filterShop()"> Filters & Cartridges</label>
+        <label><input type="checkbox" checked id="cat-acc" onchange="filterShop()"> Accessories</label>
+      </div>
+      <div class="sidebar-filter">
+        <p style="font-size:.8rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.6rem;">Price Range</p>
+        <p style="font-size:.82rem;color:var(--text3);margin-bottom:.4rem;">Up to: ₹<span id="price-display">30000</span></p>
+        <input type="range" class="price-range" min="1000" max="30000" value="30000" step="500" oninput="document.getElementById('price-display').textContent=this.value;filterShop()">
+      </div>
+    </div>
+    <div>
+      <div class="shop-filters">
+        <button class="filter-btn active" onclick="setFilter('all',this)">All Products</button>
+        <button class="filter-btn" onclick="setFilter('ro',this)">RO Purifiers</button>
+        <button class="filter-btn" onclick="setFilter('uv',this)">UV Systems</button>
+        <button class="filter-btn" onclick="setFilter('filter',this)">Filters</button>
+        <button class="filter-btn" onclick="setFilter('acc',this)">Accessories</button>
+      </div>
+      <div class="prod-grid" id="shop-products"></div>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<!-- ═══════ CONTACT ═══════ -->
+<div id="page-contact" class="page">
+<section style="background:linear-gradient(135deg,#061f1a,#0a3d35);padding:4rem 2rem;text-align:center;">
+  <div class="container">
+    <span class="section-label" style="background:rgba(224,123,42,.15);border-color:rgba(224,123,42,.3);color:#f5c47a;">Get In Touch</span>
+    <div class="aquagrad-badge">
+      <div class="aquagrad-graphic">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#eafffb" d="M12 2C12 2 5 11.2 5 15.5C5 19.6 8.1 22 12 22C15.9 22 19 19.6 19 15.5C19 11.2 12 2 12 2Z"/><path fill="#7eded8" opacity="0.5" d="M12 6.5C12 6.5 8.5 12 8.5 15C8.5 17.2 10 18.8 12 18.8C14 18.8 15.5 17.2 15.5 15C15.5 12 12 6.5 12 6.5Z"/></svg>
+        <span class="ag-text">AquaGrad</span>
+      </div>
+    </div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:#c8f0ee;font-weight:900;margin-bottom:.8rem;">We're Here to Help</h1>
+    <p style="color:#92cece;font-size:1.05rem;max-width:540px;margin:0 auto;">Book a free water test, get a quote, or just say hello. We respond within 2 hours.</p>
+  </div>
+</section>
+<section class="contact-bg">
+<div class="container">
+  <div class="contact-grid">
+    <div>
+      <span class="section-label">Contact Info</span>
+      <h2 class="section-title">Let's Talk About Your Water</h2>
+      <div class="contact-card"><span class="ci">👤</span><div><strong>Contact Person</strong><p id="ci-person">Manjit Arora</p></div></div>
+      <div class="contact-card"><span class="ci">📍</span><div><strong>Address</strong><p id="ci-address">Plot No. 819, Sector 75, Industrial Area, SAS Nagar<br/>Near Godrej Chowk, Mohali, Punjab – 140306</p></div></div>
+      <div class="contact-card"><span class="ci">📞</span><div><strong>Phone</strong><p><a id="ci-phone" href="tel:+919999999999">+91 99999 99999</a></p></div></div>
+      <div class="contact-card"><span class="ci">📧</span><div><strong>Email</strong><p><a id="ci-email" href="mailto:info@mountaindropro.com">info@mountaindropro.com</a></p></div></div>
+      <div class="contact-card"><span class="ci">🕐</span><div><strong>Business Hours</strong><p id="ci-hours">Mon–Sat: 9:00 AM – 7:00 PM<br/>Sunday: 10:00 AM – 4:00 PM</p></div></div>
+    </div>
+    <div class="contact-form">
+      <h3>Book Free Water Test</h3>
+      <div class="prefill-note" id="contact-prefill-note"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Eg. Manjit Singh" id="cf-name"></div>
+        <div class="form-group"><label>Phone Number *</label><input type="tel" placeholder="+91 99999 99999" id="cf-phone"></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com" id="cf-email"></div>
+      <div class="form-row">
+        <div class="form-group"><label>City / Area *</label><input type="text" placeholder="Mohali, Chandigarh..." id="cf-city"></div>
+        <div class="form-group"><label>Service Needed</label>
+          <select id="cf-service"><option>Free Water Test</option><option>New RO Installation</option><option>Repair/Maintenance</option><option>Filter Replacement</option><option>AMC Plan</option><option>Commercial Enquiry</option><option>Product Enquiry</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your water quality issues..." id="cf-msg"></textarea></div>
+      <button class="btn-primary" style="width:100%;font-size:1rem;padding:1rem;" onclick="submitContact()">Submit Enquiry →</button>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<!-- ═══════ CART ═══════ -->
+<div id="page-cart" class="page">
+<div class="cart-page">
+<div class="container">
+  <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--primary);margin-bottom:2rem;">Your Shopping Cart</h2>
+  <div id="cart-content"></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════ ADMIN LOGIN ═══════ -->
+<div id="page-admin-login" class="page">
+<div class="admin-login">
+  <div class="login-card">
+    <div class="login-logo">Mountain Drop<span>™ RO</span></div>
+    <div class="login-sub">Admin Panel – Staff Access Only</div>
+    <h2>Sign In to Dashboard</h2>
+    <div class="login-err" id="login-err">Invalid credentials. Please try again.</div>
+    <div style="margin-top:1.5rem;">
+      <div class="form-group"><label>Username</label><input type="text" id="admin-user" placeholder="admin" value="admin"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="admin-pass" placeholder="••••••••" value="admin123"></div>
+      <button class="btn-primary" style="width:100%;margin-top:.5rem;" onclick="adminLogin()">Login to Admin Panel</button>
+      <p style="font-size:.78rem;color:var(--text4);margin-top:1rem;text-align:center;">Demo: admin / admin123</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════ ADMIN PANEL ═══════ -->
+<div id="page-admin" class="page">
+<div class="admin-topbar">
+  <div class="welcome">👋 Welcome back, <strong>Admin</strong> | Mountain Drop™ RO</div>
+  <button class="logout-btn" onclick="adminLogout()">Logout →</button>
+</div>
+<div class="admin-wrapper">
+  <div class="admin-sidebar">
+    <div class="admin-logo">
+      <div class="logo-text">Admin Panel</div>
+      <div class="logo-sub">Mountain Drop™ RO</div>
+    </div>
+    <div class="admin-nav-item active" onclick="showAdminPanel('dashboard',this)"><span class="nav-icon">📊</span> Dashboard</div>
+    <div class="admin-nav-item" onclick="showAdminPanel('orders',this)"><span class="nav-icon">📦</span> Orders <span class="notification-dot" id="order-notif"></span></div>
+    <div class="admin-nav-item" onclick="showAdminPanel('products',this)"><span class="nav-icon">🛍️</span> Products</div>
+    <div class="admin-nav-item" onclick="showAdminPanel('customers',this)"><span class="nav-icon">👥</span> Customers</div>
+    <div class="admin-nav-item" onclick="showAdminPanel('services',this)"><span class="nav-icon">🔧</span> Service Requests</div>
+    <div class="admin-nav-item" onclick="showAdminPanel('inventory',this)"><span class="nav-icon">📋</span> Inventory</div>
+    <div class="admin-nav-item" onclick="showAdminPanel('branding',this)"><span class="nav-icon">🎨</span> Branding & Media</div>
+    <div class="admin-nav-item" onclick="showAdminPanel('siteinfo',this)"><span class="nav-icon">🏢</span> Site Info & Contact</div>
+    <div class="admin-nav-item" onclick="showAdminPanel('activitylog',this)"><span class="nav-icon">📝</span> Activity Log</div>
+    <div class="admin-nav-item" onclick="showAdminPanel('reports',this)"><span class="nav-icon">📈</span> Reports</div>
+  </div>
+
+  <div class="admin-content">
+
+    <!-- DASHBOARD -->
+    <div class="admin-panel active" id="admin-dashboard">
+      <div class="admin-header"><h1>Dashboard Overview</h1><p id="admin-date"></p></div>
+      <div class="admin-stats">
+        <div class="astat"><div class="astat-icon green">💰</div><div class="astat-data"><div class="num" id="stat-revenue">₹0</div><div class="lbl">Total Revenue</div></div></div>
+        <div class="astat"><div class="astat-icon blue">📦</div><div class="astat-data"><div class="num" id="stat-orders">0</div><div class="lbl">Total Orders</div></div></div>
+        <div class="astat"><div class="astat-icon orange">🔧</div><div class="astat-data"><div class="num" id="stat-services">0</div><div class="lbl">Service Requests</div></div></div>
+        <div class="astat"><div class="astat-icon red">⏳</div><div class="astat-data"><div class="num" id="stat-pending">0</div><div class="lbl">Pending Orders</div></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+        <div class="chart-area"><h3>Monthly Revenue (₹)</h3><div class="bar-chart" id="revenue-chart"></div></div>
+        <div class="chart-area"><h3>Orders by Status</h3><div id="status-summary" style="margin-top:.5rem;"></div></div>
+      </div>
+      <div class="orders-table-wrap">
+        <div class="table-header"><h3>Recent Orders</h3></div>
+        <div style="overflow-x:auto;"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="recent-orders-table"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="admin-panel" id="admin-orders">
+      <div class="admin-header"><h1>Order Management</h1><p>View, update, and manage all customer orders</p></div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+        <select id="order-status-filter" style="padding:.55rem 1rem;border:1.5px solid var(--border);border-radius:var(--r3);font-size:.85rem;background:var(--white);" onchange="renderOrders()">
+          <option value="all">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <input type="text" class="search-input" placeholder="Search by name, order ID..." id="order-search" oninput="renderOrders()">
+        <button class="btn-primary" style="padding:.55rem 1.2rem;font-size:.88rem;" onclick="openAddOrderModal()">+ Add Order</button>
+      </div>
+      <div class="orders-table-wrap">
+        <div style="overflow-x:auto;"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Phone</th><th>Product</th><th>Qty</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="orders-table"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS ADMIN -->
+    <div class="admin-panel" id="admin-products">
+      <div class="admin-header"><h1>Product Management</h1><p>Add image URLs from Cloudinary, ImgBB, or Imgur — visible to all visitors on any device. Add colour variants so customers can pick a colour on the shop page.</p></div>
+      <div style="text-align:right;margin-bottom:1.5rem;"><button class="btn-primary" style="font-size:.88rem;padding:.6rem 1.3rem;" onclick="openAddProductModal()">+ Add Product</button></div>
+      <div class="orders-table-wrap">
+        <div style="overflow-x:auto;"><table><thead><tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Original Price</th><th>Colours</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="admin-products-table"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- CUSTOMERS -->
+    <div class="admin-panel" id="admin-customers">
+      <div class="admin-header"><h1>Customer Management</h1><p>All customers who have placed orders</p></div>
+      <div class="orders-table-wrap">
+        <div style="overflow-x:auto;"><table><thead><tr><th>Name</th><th>Phone</th><th>City</th><th>Total Orders</th><th>Total Spent</th><th>Last Order</th></tr></thead><tbody id="customers-table"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- SERVICE REQUESTS -->
+    <div class="admin-panel" id="admin-services">
+      <div class="admin-header"><h1>Service Requests</h1><p>Manage incoming service & contact enquiries</p></div>
+      <div class="orders-table-wrap">
+        <div style="overflow-x:auto;"><table><thead><tr><th>Name</th><th>Phone</th><th>City</th><th>Service</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="service-table"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div class="admin-panel" id="admin-inventory">
+      <div class="admin-header"><h1>Inventory Status</h1><p>Monitor stock levels across all products</p></div>
+      <div class="inventory-grid" id="inventory-grid"></div>
+    </div>
+
+    <!-- ══ BRANDING & MEDIA ══ -->
+    <div class="admin-panel" id="admin-branding">
+      <div class="admin-header">
+        <h1>🎨 Branding & Media</h1>
+        <p>Upload your logo and hero slideshow images using URL links (visible to all visitors on all devices)</p>
+      </div>
+
+      <!-- HOW IT WORKS NOTICE -->
+      <div class="storage-notice url-mode">
+        <span style="font-size:1.4rem;">🌐</span>
+        <div>
+          <p style="font-weight:700;color:#2a6016;font-size:.9rem;">How to add images visible to ALL visitors</p>
+          <p style="color:var(--text3);font-size:.82rem;margin-top:.3rem;line-height:1.6;">
+            1. Upload your photo to a free image host:
+            <a href="https://imgbb.com" target="_blank" style="color:var(--accent);font-weight:700;">ImgBB</a>,
+            <a href="https://imgur.com/upload" target="_blank" style="color:var(--accent);font-weight:700;">Imgur</a>, or
+            <a href="https://cloudinary.com" target="_blank" style="color:var(--accent);font-weight:700;">Cloudinary</a>
+            &nbsp;→&nbsp; 2. Copy the direct image URL (ends in .jpg or .png) &nbsp;→&nbsp; 3. Paste it below.
+          </p>
+        </div>
+      </div>
+
+      <!-- LOGO SECTION -->
+      <div class="logo-upload-section">
+        <h3>🏷️ Company Logo (Navbar)</h3>
+        <p style="color:var(--text3);font-size:.88rem;margin-bottom:1rem;">Paste a URL or upload a file. Using a URL means every visitor will see the logo.</p>
+
+        <!-- Tab switcher -->
+        <div style="display:flex;gap:.5rem;margin-bottom:1rem;">
+          <button type="button" class="img-tab-btn active" id="logo-tab-url-btn" onclick="switchLogoTab('url')">🔗 Paste URL</button>
+          <button type="button" class="img-tab-btn" id="logo-tab-file-btn" onclick="switchLogoTab('file')">📤 Upload File</button>
+        </div>
+
+        <!-- URL tab -->
+        <div id="logo-tab-url">
+          <div class="url-input-wrap">
+            <input type="url" id="logo-url-input"
+              style="width:100%;padding:.8rem 1rem;border:1.5px solid var(--border);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.9rem;background:var(--bg);"
+              placeholder="https://i.imgur.com/your-logo.png"
+              oninput="previewLogoFromUrl(this.value)">
+          </div>
+          <img id="logo-url-preview" src="" alt="Logo preview" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--border);margin-top:.8rem;">
+          <div style="margin-top:.8rem;display:flex;gap:.8rem;flex-wrap:wrap;">
+            <button class="btn-primary" style="font-size:.85rem;padding:.6rem 1.3rem;" onclick="saveLogoFromUrl()">✅ Set This Logo</button>
+            <button class="action-btn del" onclick="removeLogo()">Remove Logo</button>
+          </div>
+          <div class="img-source-hint" style="margin-top:.8rem;">
+            💡 <strong>Free image hosts:</strong>
+            <a href="https://imgbb.com" target="_blank">ImgBB.com</a> (no account needed) ·
+            <a href="https://imgur.com/upload" target="_blank">Imgur.com</a> ·
+            <a href="https://cloudinary.com" target="_blank">Cloudinary.com</a> (best for production)
+          </div>
+        </div>
+
+        <!-- File upload tab -->
+        <div id="logo-tab-file" style="display:none;">
+          <div style="background:#fef3e2;border:1px solid #f5c47a;border-radius:var(--r);padding:.8rem 1rem;margin-bottom:.8rem;font-size:.82rem;color:#a0530e;">
+            ⚠️ <strong>File uploads are device-only.</strong> Other visitors won't see this logo. Use the URL tab for all visitors to see your logo.
+          </div>
+          <div class="img-upload-zone" id="logo-upload-zone">
+            <input type="file" accept="image/*" onchange="handleLogoFileUpload(event)">
+            <div class="upload-hint">
+              <span class="upload-icon">🖼️</span>
+              <p><strong>Click to upload logo</strong></p>
+              <p style="margin-top:.3rem;">PNG, JPG, SVG · Best size: 200×200px square</p>
+            </div>
+            <img class="preview-img" id="logo-file-preview" alt="Logo preview">
+          </div>
+        </div>
+
+        <!-- Current logo preview -->
+        <div class="logo-preview-row" style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border2);">
+          <div class="logo-current" id="logo-current-preview">
+            <span id="logo-current-placeholder">💧</span>
+            <img id="logo-current-img" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div>
+            <p style="font-size:.85rem;font-weight:600;color:var(--primary);">Current Navbar Logo</p>
+            <p style="font-size:.78rem;color:var(--text3);" id="logo-source-label">No logo set — using default icon</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO SLIDES SECTION -->
+      <div class="logo-upload-section">
+        <h3>🖼️ Hero Slideshow Photos</h3>
+        <p style="color:var(--text3);font-size:.88rem;margin-bottom:.8rem;">Add photos that rotate in the home page hero. Preview how each photo fits before adding it — choose <strong>Cover</strong> (fills the circle, may crop edges) or <strong>Contain</strong> (shows the whole photo, may add background space).</p>
+
+        <!-- URL add form -->
+        <div class="slide-url-form">
+          <h4>Add photo by URL (recommended — visible to all visitors)</h4>
+          <div class="slide-url-row">
+            <input type="url" id="slide-url-input" placeholder="https://i.imgur.com/your-photo.jpg" oninput="previewSlideFit(this.value)">
+            <button onclick="addSlideFromUrl()">+ Add Photo</button>
+          </div>
+          <div class="slide-fit-preview-wrap" id="slide-fit-preview-wrap">
+            <p style="font-size:.78rem;color:var(--text3);text-align:center;margin-bottom:.5rem;">Preview — this is how it will look in the round hero frame:</p>
+            <div class="slide-fit-preview-circle"><img id="slide-fit-preview-img" src="" alt="Fit preview" style="object-fit:cover;"></div>
+            <div class="fit-toggle-row">
+              <button type="button" class="fit-toggle-btn active" id="fit-cover-btn" onclick="setSlideFitMode('cover')">Cover (fill)</button>
+              <button type="button" class="fit-toggle-btn" id="fit-contain-btn" onclick="setSlideFitMode('contain')">Contain (whole photo)</button>
+            </div>
+            <p class="slide-fit-hint">This setting will be saved with the photo so it always displays this way.</p>
+          </div>
+          <p style="font-size:.78rem;color:var(--text3);margin-top:.5rem;">
+            Upload photo to <a href="https://imgbb.com" target="_blank" style="color:var(--accent);font-weight:700;">ImgBB</a> or
+            <a href="https://imgur.com/upload" target="_blank" style="color:var(--accent);font-weight:700;">Imgur</a> → copy "Direct link" → paste above
+          </p>
+        </div>
+
+        <!-- File upload (device only) -->
+        <div style="background:var(--bg);border:1px solid var(--border2);border-radius:var(--r2);padding:1rem 1.2rem;margin-bottom:1rem;">
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;">
+            <span style="font-size:1rem;">📤</span>
+            <p style="font-size:.85rem;font-weight:700;color:var(--text2);">Upload from device <span style="font-weight:400;color:var(--text4);">(device only — other visitors won't see these)</span></p>
+          </div>
+          <div class="slide-add-btn" style="width:140px;height:60px;aspect-ratio:unset;flex-direction:row;gap:.4rem;border-radius:var(--r);">
+            <input type="file" accept="image/*" multiple onchange="handleHeroSlideUpload(event)">
+            <span style="font-size:1.2rem;">＋</span>
+            <p style="font-size:.75rem;">Choose files</p>
+          </div>
+          <p style="font-size:.74rem;color:var(--text4);margin-top:.5rem;">Uploaded files default to "Cover" fit. Edit fit per-photo using the 🔁 button on each thumbnail below.</p>
+        </div>
+
+        <!-- Slides grid -->
+        <div class="hero-slides-admin" id="hero-slides-admin"></div>
+        <p style="font-size:.78rem;color:var(--text4);margin-top:.8rem;" id="slide-count-label">0 / 8 photos</p>
+      </div>
+    </div>
+
+    <!-- ══ SITE INFO & CONTACT ══ -->
+    <div class="admin-panel" id="admin-siteinfo">
+      <div class="admin-header">
+        <h1>🏢 Site Info & Contact Details</h1>
+        <p>Manage the contact details, address, business hours, and social links shown across the website</p>
+      </div>
+
+      <div class="siteinfo-grid">
+        <div class="siteinfo-card">
+          <h3>👤 Contact Person & Phone</h3>
+          <div class="form-group"><label>Contact Person Name</label><input type="text" id="si-person" placeholder="Manjit Arora"></div>
+          <div class="form-group"><label>Phone Number</label><input type="text" id="si-phone" placeholder="+91 99999 99999"></div>
+          <div class="form-group"><label>WhatsApp Number <span style="font-weight:400;text-transform:none;color:var(--text4);">(used for floating WhatsApp button)</span></label><input type="text" id="si-whatsapp" placeholder="+919999999999"></div>
+        </div>
+
+        <div class="siteinfo-card">
+          <h3>📧 Email</h3>
+          <div class="form-group"><label>Support Email</label><input type="email" id="si-email" placeholder="info@mountaindropro.com"></div>
+          <div class="form-group"><label>Business Hours (line 1)</label><input type="text" id="si-hours1" placeholder="Mon–Sat: 9:00 AM – 7:00 PM"></div>
+          <div class="form-group"><label>Business Hours (line 2)</label><input type="text" id="si-hours2" placeholder="Sunday: 10:00 AM – 4:00 PM"></div>
+        </div>
+
+        <div class="siteinfo-card full">
+          <h3>📍 Address</h3>
+          <div class="form-group"><label>Full Address <span style="font-weight:400;text-transform:none;color:var(--text4);">(use a line break for a second line)</span></label><textarea id="si-address" style="min-height:70px;" placeholder="Plot No. 819, Sector 75, Industrial Area, SAS Nagar&#10;Near Godrej Chowk, Mohali, Punjab – 140306"></textarea></div>
+        </div>
+
+        <div class="siteinfo-card full">
+          <h3>🔗 Social Media Links</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Facebook URL</label><input type="url" id="si-fb" placeholder="https://facebook.com/yourpage"></div>
+            <div class="form-group"><label>Instagram URL</label><input type="url" id="si-ig" placeholder="https://instagram.com/yourpage"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>YouTube URL</label><input type="url" id="si-yt" placeholder="https://youtube.com/yourchannel"></div>
+            <div class="form-group"><label>WhatsApp Link</label><input type="url" id="si-wa-link" placeholder="https://wa.me/919999999999"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="padding:.8rem 2rem;" onclick="saveSiteInfo()">💾 Save Site Info</button>
+      <button class="btn-outline" style="border-color:var(--border);color:var(--text2);margin-left:.8rem;" onclick="resetSiteInfo()">Reset to Default</button>
+    </div>
+
+    <!-- ══ ACTIVITY LOG ══ -->
+    <div class="admin-panel" id="admin-activitylog">
+      <div class="admin-header"><h1>📝 Activity Log</h1><p>A full record of all admin actions</p></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+        <div class="log-filters">
+          <button class="log-filter-btn active" onclick="setLogFilter('all',this)">All</button>
+          <button class="log-filter-btn" onclick="setLogFilter('order',this)">Orders</button>
+          <button class="log-filter-btn" onclick="setLogFilter('product',this)">Products</button>
+          <button class="log-filter-btn" onclick="setLogFilter('branding',this)">Branding</button>
+          <button class="log-filter-btn" onclick="setLogFilter('service',this)">Services</button>
+          <button class="log-filter-btn" onclick="setLogFilter('siteinfo',this)">Site Info</button>
+          <button class="log-filter-btn" onclick="setLogFilter('auth',this)">Login/Logout</button>
+        </div>
+        <button class="action-btn del" onclick="clearActivityLog()">🗑️ Clear Log</button>
+      </div>
+      <div class="orders-table-wrap" id="activity-log-container">
+        <div id="activity-log-list"></div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="admin-panel" id="admin-reports">
+      <div class="admin-header"><h1>Reports & Analytics</h1><p>Business performance overview</p></div>
+      <div class="admin-stats" style="margin-bottom:2rem;">
+        <div class="astat"><div class="astat-icon green">📈</div><div class="astat-data"><div class="num" id="rep-revenue">₹0</div><div class="lbl">Total Revenue</div></div></div>
+        <div class="astat"><div class="astat-icon blue">🛒</div><div class="astat-data"><div class="num" id="rep-aov">₹0</div><div class="lbl">Avg Order Value</div></div></div>
+        <div class="astat"><div class="astat-icon orange">⭐</div><div class="astat-data"><div class="num">4.8</div><div class="lbl">Customer Rating</div></div></div>
+        <div class="astat"><div class="astat-icon red">♻️</div><div class="astat-data"><div class="num" id="rep-repeat">0%</div><div class="lbl">Repeat Customers</div></div></div>
+      </div>
+      <div class="chart-area">
+        <h3>Top Selling Products</h3>
+        <div id="top-products-report" style="margin-top:1rem;"></div>
+      </div>
+    </div>
+
+  </div><!-- /admin-content -->
+</div><!-- /admin-wrapper -->
+</div><!-- /page-admin -->
+
+<!-- FOOTER -->
+<footer id="site-footer">
+<div class="footer-inner">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo" onclick="navigate('home')">Mountain Drop<span>™ RO</span></span>
+      <p>Delivering pure, healthy water through state-of-the-art filtration technology. Trusted by 10,000+ families across Punjab and beyond.</p>
+      <div class="social-row" id="footer-social-row"></div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a onclick="navigate('home')">Home</a>
+      <a onclick="navigate('about')">About Us</a>
+      <a onclick="navigate('services')">Services</a>
+      <a onclick="navigate('shop')">Shop</a>
+      <a onclick="navigate('contact')">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <a onclick="navigate('services')">RO Installation</a>
+      <a onclick="navigate('services')">AMC Plans</a>
+      <a onclick="navigate('services')">Filter Replacement</a>
+      <a onclick="navigate('services')">Free Water Test</a>
+      <a onclick="navigate('services')">Emergency Repair</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a id="footer-address-line">📍 Sector 75, Mohali</a>
+      <a id="footer-phone-line" href="tel:+919999999999">📞 +91 99999 99999</a>
+      <a id="footer-email-line" href="mailto:info@mountaindropro.com">✉️ info@mountaindropro.com</a>
+      <a onclick="navigate('admin-login')" style="margin-top:1rem;border-top:1px solid rgba(126,222,216,.1);padding-top:1rem;display:block;">🔐 Staff Login</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Mountain Drop™ RO | All Rights Reserved</p>
+    <p>Designed by <a>Digital Seva Sadan</p>
+  </div>
+</div>
+</footer>
+
+<a href="https://wa.me/919999999999" class="wa-float" target="_blank" rel="noopener noreferrer" id="wa-float">
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.94.55 3.75 1.49 5.27L2 22l4.97-1.56a9.82 9.82 0 0 0 5.07 1.39h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm5.86 14.04c-.25.7-1.45 1.34-2 1.43-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.45.27-.3.59-.37.78-.37.2 0 .39.002.56.01.18.008.42-.07.66.5.25.6.84 2.05.92 2.2.08.15.13.33.03.53-.1.2-.15.32-.3.49-.15.17-.31.38-.45.51-.15.14-.3.3-.13.59.18.3.79 1.3 1.7 2.1 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.05.18-.18.79-.92.99-1.24.2-.32.41-.27.68-.16.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.13.07.74-.18 1.44z"/></svg>
+WhatsApp Us</a>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal" style="position:relative;max-width:560px;">
+    <button class="modal-close" onclick="closeModal('order-modal')">✕</button>
+    <h3 id="order-modal-title">Order Details</h3>
+    <div id="order-modal-body"></div>
+    <div class="modal-footer" id="order-modal-footer"></div>
+  </div>
+</div>
+
+<!-- ADD ORDER MODAL -->
+<div class="modal-overlay" id="add-order-modal">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" onclick="closeModal('add-order-modal')">✕</button>
+    <h3>Add New Order</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Customer Name *</label><input type="text" id="ao-name" placeholder="Full name"></div>
+      <div class="form-group"><label>Phone *</label><input type="tel" id="ao-phone" placeholder="+91"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>City</label><input type="text" id="ao-city" placeholder="City"></div>
+      <div class="form-group"><label>Product *</label><select id="ao-product" style="width:100%;padding:.8rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.9rem;background:var(--bg);"></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Quantity</label><input type="number" id="ao-qty" value="1" min="1"></div>
+      <div class="form-group"><label>Status</label><select id="ao-status" style="width:100%;padding:.8rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.9rem;background:var(--bg);"><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option></select></div>
+    </div>
+    <div class="form-group"><label>Notes</label><textarea id="ao-notes" style="min-height:70px;" placeholder="Any special notes..."></textarea></div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="saveNewOrder()">Save Order</button>
+      <button class="btn-outline" style="border-color:var(--border);color:var(--text2);" onclick="closeModal('add-order-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD / EDIT PRODUCT MODAL — with URL + File tabs + Colour Variants -->
+<div class="modal-overlay" id="add-product-modal">
+  <div class="modal" style="position:relative;max-width:640px;">
+    <button class="modal-close" onclick="closeModal('add-product-modal')">✕</button>
+    <h3 id="prod-modal-title">Add New Product</h3>
+
+    <!-- ── IMAGE SECTION ── -->
+    <div class="form-group">
+      <label>Product Image (Default / Base Photo)</label>
+      <!-- Tab switcher -->
+      <div style="display:flex;gap:.5rem;margin-bottom:.8rem;">
+        <button type="button" class="img-tab-btn active" id="prod-tab-url-btn" onclick="switchProdImgTab('url')">🔗 Paste URL <span style="font-size:.7rem;font-weight:400;">(all visitors)</span></button>
+        <button type="button" class="img-tab-btn" id="prod-tab-file-btn" onclick="switchProdImgTab('file')">📤 Upload File <span style="font-size:.7rem;font-weight:400;">(device only)</span></button>
+      </div>
+
+      <!-- URL tab -->
+      <div id="prod-img-tab-url">
+        <div class="url-input-wrap">
+          <input type="url" id="ap-img-url"
+            style="width:100%;padding:.8rem 1rem;border:1.5px solid var(--border);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.9rem;background:var(--bg);"
+            placeholder="https://i.imgur.com/your-product-photo.jpg"
+            oninput="previewProdFromUrl(this.value)">
+        </div>
+        <img id="ap-url-preview" src="" alt="Product preview"
+          style="display:none;width:100%;max-height:160px;object-fit:cover;border-radius:var(--r2);margin-top:.6rem;border:1px solid var(--border);">
+        <div class="img-source-hint">
+          💡 Upload your photo to
+          <a href="https://imgbb.com" target="_blank">ImgBB.com</a> (free, no account needed) or
+          <a href="https://imgur.com/upload" target="_blank">Imgur.com</a> → copy the <strong>Direct link</strong> → paste above.
+          This image will show for <strong>every visitor on every device</strong>.
+        </div>
+      </div>
+
+      <!-- File upload tab -->
+      <div id="prod-img-tab-file" style="display:none;">
+        <div style="background:#fef3e2;border:1px solid #f5c47a;border-radius:var(--r);padding:.8rem 1rem;margin-bottom:.8rem;font-size:.82rem;color:#a0530e;">
+          ⚠️ <strong>Device only.</strong> This image is stored in your browser and will not show for other visitors. Use the URL tab so everyone can see it.
+        </div>
+        <div class="img-upload-zone" id="prod-img-upload-zone">
+          <input type="file" accept="image/*" id="ap-img-input" onchange="handleProductImgUpload(event)">
+          <div class="upload-hint">
+            <span class="upload-icon">📸</span>
+            <p><strong>Click to upload product image</strong></p>
+            <p style="margin-top:.3rem;font-size:.78rem;">PNG, JPG — recommended 800×800px</p>
+          </div>
+          <img class="preview-img" id="ap-img-preview" alt="Product image preview">
+        </div>
+      </div>
+
+      <input type="hidden" id="ap-img-data">
+    </div>
+
+    <!-- Product fields -->
+    <div class="form-row">
+      <div class="form-group"><label>Product Name *</label><input type="text" id="ap-name" placeholder="Product name"></div>
+      <div class="form-group"><label>Category *</label><select id="ap-cat" style="width:100%;padding:.8rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.9rem;background:var(--bg);"><option value="ro">RO Purifier</option><option value="uv">UV System</option><option value="filter">Filter/Cartridge</option><option value="acc">Accessory</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Sale Price (₹) *</label><input type="number" id="ap-price" placeholder="9999"></div>
+      <div class="form-group"><label>Original Price (₹)</label><input type="number" id="ap-orig" placeholder="12999"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Stock</label><input type="number" id="ap-stock" value="10" min="0"></div>
+      <div class="form-group"><label>Icon / Badge Emoji</label><input type="text" id="ap-icon" placeholder="💧" maxlength="4"></div>
+    </div>
+    <div class="form-group"><label>Short Description</label><input type="text" id="ap-desc-short" placeholder="e.g. 7-stage RO+UV+UF with mineralizer. 12L/hr flow."></div>
+    <div class="form-group"><label>Full Description</label><textarea id="ap-desc-full" style="min-height:80px;" placeholder="Detailed product info..."></textarea></div>
+    <div class="form-group"><label>Key Features <span style="color:var(--text4);font-size:.75rem;text-transform:none;">(one per line)</span></label><textarea id="ap-features" style="min-height:70px;" placeholder="7-stage filtration&#10;12 litres/hour output"></textarea></div>
+
+    <!-- ── COLOUR VARIANTS ── -->
+    <div class="form-group">
+      <span class="variants-section-label">🎨 Colour Variants <span style="font-weight:400;color:var(--text4);">(optional — adds colour dots under the product on the shop page)</span></span>
+      <p style="font-size:.78rem;color:var(--text3);margin:-.3rem 0 .7rem;line-height:1.5;">Each colour can have its own photo — paste a URL (shown to all visitors) or upload a file from this device.</p>
+      <div id="ap-variants-list"></div>
+      <button type="button" class="add-variant-btn" onclick="addVariantRow()">+ Add Colour Option</button>
+    </div>
+
+    <input type="hidden" id="ap-edit-id">
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="saveProduct()">Save Product</button>
+      <button class="btn-outline" style="border-color:var(--border);color:var(--text2);" onclick="closeModal('add-product-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT SLIDE FIT MODAL -->
+<div class="modal-overlay" id="edit-slide-modal">
+  <div class="modal" style="position:relative;max-width:420px;">
+    <button class="modal-close" onclick="closeModal('edit-slide-modal')">✕</button>
+    <h3>Adjust Photo Fit</h3>
+    <div class="slide-fit-preview-circle" style="width:180px;height:180px;"><img id="edit-slide-preview-img" src="" alt="Preview"></div>
+    <div class="fit-toggle-row">
+      <button type="button" class="fit-toggle-btn" id="edit-fit-cover-btn" onclick="setEditSlideFitMode('cover')">Cover (fill)</button>
+      <button type="button" class="fit-toggle-btn" id="edit-fit-contain-btn" onclick="setEditSlideFitMode('contain')">Contain (whole photo)</button>
+    </div>
+    <p class="slide-fit-hint" style="margin-top:.6rem;">Cover fills the circular frame and may crop the edges. Contain shows the full photo with empty space around it.</p>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="saveEditSlideFit()">Save</button>
+      <button class="btn-outline" style="border-color:var(--border);color:var(--text2);" onclick="closeModal('edit-slide-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// STORAGE — localStorage only (no backend needed)
+// Images stored as URLs (from Imgur/ImgBB/Cloudinary)
+// or base64 for device-only file uploads
+// ═══════════════════════════════════════════════
+const STORAGE_KEYS = {
+  logo: 'mdro_logo_v4',
+  slides: 'mdro_hero_slides_v4',
+  products: 'mdro_products_v4',
+  orders: 'mdro_orders_v4',
+  services: 'mdro_services_v4',
+  activity: 'mdro_activity_log_v4',
+  siteinfo: 'mdro_siteinfo_v4'
+};
+
+const LS = {
+  get(key, def) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch(e) { return def; } },
+  set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch(e) { showToast('Storage full! Use shorter image URLs.','error'); return false; } },
+  del(key) { try { localStorage.removeItem(key); } catch(e){} }
+};
+
+// ═══════════════════════════════════
+// DATA STORE
+// ═══════════════════════════════════
+let products = LS.get(STORAGE_KEYS.products, [
+  {id:1,name:'AquaPure Pro 7 RO',cat:'ro',price:12999,orig:17999,icon:'🏆',desc:'7-stage RO+UV+UF with mineralizer. Best for hard water. 12L/hr flow.',descFull:'The AquaPure Pro 7 is our flagship RO purifier.',features:'7-stage filtration\n12 litres/hour output\nAuto shut-off valve\n1-year warranty',img:'',stock:8,badge:'Best Seller',variants:[{name:'Midnight Black',color:'#1a1a1a',img:''},{name:'Pearl White',color:'#f5f5f0',img:''}]},
+  {id:2,name:'ClearFlow Compact RO',cat:'ro',price:8499,orig:11999,icon:'💎',desc:'Space-saving under-counter RO for small kitchens. 8L/hr.',descFull:'Perfect for apartments and small kitchens.',features:'5-stage filtration\n8 litres/hour output\nUnder-counter design',img:'',stock:12,badge:'Popular',variants:[{name:'Aqua Teal',color:'#2ab8a8',img:''},{name:'Charcoal Grey',color:'#4a4a4a',img:''}]},
+  {id:3,name:'UV Guardian Plus',cat:'uv',price:5999,orig:7999,icon:'☀️',desc:'UV+UF system for low-TDS municipal water supply.',descFull:'Best for municipal water with low TDS levels.',features:'UV + UF dual protection\nPreserves natural minerals',img:'',stock:6,badge:'Sale',variants:[]},
+  {id:4,name:'Commercial Mega RO',cat:'ro',price:28999,orig:35999,icon:'🏢',desc:'25L/hr high-capacity RO for offices and restaurants.',descFull:'Built for commercial use with continuous 25L/hr output.',features:'25 litres/hour output\nStainless steel body',img:'',stock:3,badge:'New',variants:[]},
+  {id:5,name:'Sediment Filter Pack (3pcs)',cat:'filter',price:699,orig:999,icon:'🧪',desc:'Premium PP sediment pre-filters, 5 micron. Pack of 3.',descFull:'Genuine PP spun sediment filters.',features:'5 micron filtration\nPack of 3 filters',img:'',stock:50,badge:'',variants:[]},
+  {id:6,name:'RO Membrane 75 GPD',cat:'filter',price:1299,orig:1799,icon:'🔬',desc:'Genuine 75GPD TFC membrane compatible with all standard RO units.',descFull:'TFC membrane with 97-99% rejection rate.',features:'75 GPD output\nTFC technology',img:'',stock:25,badge:'',variants:[]},
+  {id:7,name:'Carbon Block Filter',cat:'filter',price:449,orig:649,icon:'⚫',desc:'CTO carbon block for chlorine and odor removal.',descFull:'Removes residual chlorine, chloramines, and VOCs.',features:'Removes chlorine\nEliminates bad odors',img:'',stock:40,badge:'',variants:[]},
+  {id:8,name:'UV Lamp 11W',cat:'acc',price:799,orig:1099,icon:'💡',desc:'Replacement UV sterilization lamp, fits most UV purifiers.',descFull:'Genuine 11W UV germicidal lamp.',features:'11 Watt power\n8000 hour lamp life',img:'',stock:15,badge:'',variants:[]},
+  {id:9,name:'TDS Meter Pro',cat:'acc',price:499,orig:699,icon:'📏',desc:'Digital TDS meter with temperature display. Accurate to ±2%.',descFull:'Professional-grade TDS meter.',features:'0-9999 PPM range\n±2% accuracy',img:'',stock:30,badge:'',variants:[{name:'Blue',color:'#2563eb',img:''},{name:'Black',color:'#1a1a1a',img:''}]},
+  {id:10,name:'RO Booster Pump',cat:'acc',price:1599,orig:2199,icon:'⚙️',desc:'24V DC booster pump for low water pressure installations.',descFull:'Essential for homes with low water pressure.',features:'24V DC motor\nBuilt-in pressure switch',img:'',stock:10,badge:'',variants:[]}
+]);
+
+let orders = LS.get(STORAGE_KEYS.orders, [
+  {id:'MD-1001',customer:'Ravi Sharma',phone:'9876543210',city:'Mohali',product:'AquaPure Pro 7 RO',productId:1,qty:1,amount:12999,status:'delivered',date:'2025-05-15',notes:''},
+  {id:'MD-1002',customer:'Priya Kaur',phone:'9988776655',city:'Chandigarh',product:'ClearFlow Compact RO',productId:2,qty:1,amount:8499,status:'shipped',date:'2025-05-22',notes:''},
+  {id:'MD-1003',customer:'Amrit Singh',phone:'9876512345',city:'Patiala',product:'UV Guardian Plus',productId:3,qty:2,amount:11998,status:'confirmed',date:'2025-05-28',notes:''},
+  {id:'MD-1004',customer:'Gurpreet Bhatia',phone:'9977665544',city:'Mohali',product:'Sediment Filter Pack (3pcs)',productId:5,qty:3,amount:2097,status:'pending',date:'2025-05-30',notes:''},
+  {id:'MD-1005',customer:'Neha Verma',phone:'9654321098',city:'Ludhiana',product:'AquaPure Pro 7 RO',productId:1,qty:1,amount:12999,status:'pending',date:'2025-06-01',notes:''},
+]);
+
+let serviceRequests = LS.get(STORAGE_KEYS.services, [
+  {id:'SR-001',name:'Manjeet Dhiman',phone:'9812341234',city:'Mohali',service:'Free Water Test',status:'pending',date:'2025-06-01'},
+  {id:'SR-002',name:'Sukhvir Sandhu',phone:'9876541234',city:'Chandigarh',service:'Filter Replacement',status:'confirmed',date:'2025-05-30'},
+  {id:'SR-003',name:'Parveen Kumar',phone:'9988765432',city:'Patiala',service:'Emergency Repair',status:'completed',date:'2025-05-28'},
+]);
+
+// Site info (contact/address/social/hours) — editable from Admin > Site Info & Contact
+const DEFAULT_SITEINFO = {
+  person:'Manjit Arora',
+  phone:'+91 99999 99999',
+  whatsapp:'+919999999999',
+  email:'info@mountaindropro.com',
+  hours1:'Mon–Sat: 9:00 AM – 7:00 PM',
+  hours2:'Sunday: 10:00 AM – 4:00 PM',
+  address:'Plot No. 819, Sector 75, Industrial Area, SAS Nagar\nNear Godrej Chowk, Mohali, Punjab – 140306',
+  facebook:'',
+  instagram:'',
+  youtube:'',
+  whatsappLink:'https://wa.me/919999999999'
+};
+let siteInfo = LS.get(STORAGE_KEYS.siteinfo, DEFAULT_SITEINFO);
+
+// Images — stored in localStorage (URL strings = work everywhere; base64 = this device only)
+// heroSlides items: {id, src, label, isUrl, fit:'cover'|'contain'}
+let heroSlides = LS.get(STORAGE_KEYS.slides, []);
+let logoSrc = LS.get(STORAGE_KEYS.logo, '');
+let cart = [];
+let shopFilter = 'all';
+let adminLoggedIn = false;
+let heroSlideIndex = 0;
+let heroSlideTimer = null;
+let activityLog = LS.get(STORAGE_KEYS.activity, []);
+let logFilter = 'all';
+let pendingSlideFit = 'cover';
+let editingSlideIdx = null;
+let editSlideFit = 'cover';
+let selectedColorByProduct = {}; // {productId: variantIndex}
+let prefillProduct = null;
+
+// ═══════════════════════════════════
+// SAVE HELPERS
+// ═══════════════════════════════════
+function saveProducts() { LS.set(STORAGE_KEYS.products, products); }
+function saveOrders() { LS.set(STORAGE_KEYS.orders, orders); }
+function saveServices() { LS.set(STORAGE_KEYS.services, serviceRequests); }
+function saveSlides() { LS.set(STORAGE_KEYS.slides, heroSlides); }
+function saveLogo() { LS.set(STORAGE_KEYS.logo, logoSrc); }
+function saveSiteInfoLS() { LS.set(STORAGE_KEYS.siteinfo, siteInfo); }
+
+// ═══════════════════════════════════
+// SOCIAL ICON SVGS — refined, brand-accurate outline marks
+// ═══════════════════════════════════
+const SOCIAL_ICONS = {
+  facebook: '<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5 3.66 9.13 8.44 9.94v-7.03H7.9v-2.91h2.54V9.41c0-2.51 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.45 2.91h-2.33V22c4.78-.81 8.44-4.94 8.44-9.94Z" fill="currentColor"/></svg>',
+  instagram: '<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor"/></svg>',
+  youtube: '<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21.58 7.19a2.7 2.7 0 0 0-1.9-1.91C18.04 5 12 5 12 5s-6.04 0-7.68.28a2.7 2.7 0 0 0-1.9 1.9C2 8.84 2 12 2 12s0 3.16.42 4.81a2.7 2.7 0 0 0 1.9 1.91C6.96 19 13 19 13 19s6.04 0 7.68-.28a2.7 2.7 0 0 0 1.9-1.9C22 15.16 22 12 22 12s0-3.16-.42-4.81Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9.6v4.8l4.2-2.4-4.2-2.4Z" fill="currentColor"/></svg>',
+  whatsapp: '<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.94.55 3.75 1.49 5.27L2 22l4.97-1.56a9.82 9.82 0 0 0 5.07 1.39h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M17.9 16.04c-.25.7-1.45 1.34-2 1.43-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.45.27-.3.59-.37.78-.37.2 0 .39.002.56.01.18.008.42-.07.66.5.25.6.84 2.05.92 2.2.08.15.13.33.03.53-.1.2-.15.32-.3.49-.15.17-.31.38-.45.51-.15.14-.3.3-.13.59.18.3.79 1.3 1.7 2.1 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.05.18-.18.79-.92.99-1.24.2-.32.41-.27.68-.16.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.13.07.74-.18 1.44Z" fill="currentColor"/></svg>'
+};
+
+function renderFooterSocial() {
+  const el = document.getElementById('footer-social-row'); if (!el) return;
+  const links = [];
+  if (siteInfo.facebook) links.push(`<a href="${siteInfo.facebook}" target="_blank" rel="noopener" class="social-link sl-facebook" title="Facebook" aria-label="Facebook">${SOCIAL_ICONS.facebook}</a>`);
+  else links.push(`<a href="#" class="social-link sl-facebook" title="Facebook" aria-label="Facebook">${SOCIAL_ICONS.facebook}</a>`);
+  if (siteInfo.instagram) links.push(`<a href="${siteInfo.instagram}" target="_blank" rel="noopener" class="social-link sl-instagram" title="Instagram" aria-label="Instagram">${SOCIAL_ICONS.instagram}</a>`);
+  else links.push(`<a href="#" class="social-link sl-instagram" title="Instagram" aria-label="Instagram">${SOCIAL_ICONS.instagram}</a>`);
+  if (siteInfo.youtube) links.push(`<a href="${siteInfo.youtube}" target="_blank" rel="noopener" class="social-link sl-youtube" title="YouTube" aria-label="YouTube">${SOCIAL_ICONS.youtube}</a>`);
+  else links.push(`<a href="#" class="social-link sl-youtube" title="YouTube" aria-label="YouTube">${SOCIAL_ICONS.youtube}</a>`);
+  links.push(`<a href="${siteInfo.whatsappLink||'https://wa.me/'}" target="_blank" rel="noopener" class="social-link sl-whatsapp" title="WhatsApp" aria-label="WhatsApp">${SOCIAL_ICONS.whatsapp}</a>`);
+  el.innerHTML = links.join('');
+}
+
+// ═══════════════════════════════════
+// SITE INFO — apply to page
+// ═══════════════════════════════════
+function applySiteInfo() {
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('ci-person', siteInfo.person);
+  const addrEl = document.getElementById('ci-address'); if (addrEl) addrEl.innerHTML = (siteInfo.address||'').replace(/\n/g,'<br/>');
+  const phoneEl = document.getElementById('ci-phone'); if (phoneEl) { phoneEl.textContent = siteInfo.phone; phoneEl.href = 'tel:'+siteInfo.phone.replace(/[^0-9+]/g,''); }
+  const emailEl = document.getElementById('ci-email'); if (emailEl) { emailEl.textContent = siteInfo.email; emailEl.href = 'mailto:'+siteInfo.email; }
+  const hoursEl = document.getElementById('ci-hours'); if (hoursEl) hoursEl.innerHTML = `${siteInfo.hours1}<br/>${siteInfo.hours2}`;
+
+  const fAddr = document.getElementById('footer-address-line'); if (fAddr) fAddr.textContent = '📍 '+(siteInfo.address||'').split('\n')[0];
+  const fPhone = document.getElementById('footer-phone-line'); if (fPhone) { fPhone.textContent = '📞 '+siteInfo.phone; fPhone.href = 'tel:'+siteInfo.phone.replace(/[^0-9+]/g,''); }
+  const fEmail = document.getElementById('footer-email-line'); if (fEmail) { fEmail.textContent = '✉️ '+siteInfo.email; fEmail.href = 'mailto:'+siteInfo.email; }
+
+  const waFloat = document.getElementById('wa-float');
+  if (waFloat && siteInfo.whatsapp) waFloat.href = 'https://wa.me/'+siteInfo.whatsapp.replace(/[^0-9]/g,'');
+
+  renderFooterSocial();
+}
+
+function loadSiteInfoForm() {
+  document.getElementById('si-person').value = siteInfo.person||'';
+  document.getElementById('si-phone').value = siteInfo.phone||'';
+  document.getElementById('si-whatsapp').value = siteInfo.whatsapp||'';
+  document.getElementById('si-email').value = siteInfo.email||'';
+  document.getElementById('si-hours1').value = siteInfo.hours1||'';
+  document.getElementById('si-hours2').value = siteInfo.hours2||'';
+  document.getElementById('si-address').value = siteInfo.address||'';
+  document.getElementById('si-fb').value = siteInfo.facebook||'';
+  document.getElementById('si-ig').value = siteInfo.instagram||'';
+  document.getElementById('si-yt').value = siteInfo.youtube||'';
+  document.getElementById('si-wa-link').value = siteInfo.whatsappLink||'';
+}
+
+function saveSiteInfo() {
+  siteInfo = {
+    person: document.getElementById('si-person').value.trim() || DEFAULT_SITEINFO.person,
+    phone: document.getElementById('si-phone').value.trim() || DEFAULT_SITEINFO.phone,
+    whatsapp: document.getElementById('si-whatsapp').value.trim() || DEFAULT_SITEINFO.whatsapp,
+    email: document.getElementById('si-email').value.trim() || DEFAULT_SITEINFO.email,
+    hours1: document.getElementById('si-hours1').value.trim() || DEFAULT_SITEINFO.hours1,
+    hours2: document.getElementById('si-hours2').value.trim() || DEFAULT_SITEINFO.hours2,
+    address: document.getElementById('si-address').value.trim() || DEFAULT_SITEINFO.address,
+    facebook: document.getElementById('si-fb').value.trim(),
+    instagram: document.getElementById('si-ig').value.trim(),
+    youtube: document.getElementById('si-yt').value.trim(),
+    whatsappLink: document.getElementById('si-wa-link').value.trim() || DEFAULT_SITEINFO.whatsappLink
+  };
+  saveSiteInfoLS();
+  applySiteInfo();
+  logAction('Site info updated','Contact details, address, hours and/or social links changed','success','siteinfo');
+  showToast('Site info saved! ✅','success');
+}
+
+function resetSiteInfo() {
+  if (!confirm('Reset all site info to default values?')) return;
+  siteInfo = {...DEFAULT_SITEINFO};
+  saveSiteInfoLS();
+  applySiteInfo();
+  loadSiteInfoForm();
+  logAction('Site info reset to default','','warning','siteinfo');
+  showToast('Site info reset.','');
+}
+
+// ═══════════════════════════════════
+// ACTIVITY LOG
+// ═══════════════════════════════════
+function logAction(action, detail, type='info', category='general') {
+  const entry = {id:Date.now()+Math.random(), action, detail, type, category, timestamp:new Date().toISOString()};
+  activityLog.unshift(entry);
+  if (activityLog.length > 200) activityLog = activityLog.slice(0,200);
+  LS.set(STORAGE_KEYS.activity, activityLog);
+}
+function setLogFilter(f, btn) {
+  logFilter = f;
+  document.querySelectorAll('.log-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderActivityLog();
+}
+function clearActivityLog() {
+  if (!confirm('Clear all activity log entries?')) return;
+  activityLog = []; LS.set(STORAGE_KEYS.activity, activityLog);
+  renderActivityLog(); showToast('Activity log cleared.','');
+}
+function renderActivityLog() {
+  const el = document.getElementById('activity-log-list'); if (!el) return;
+  let filtered = logFilter==='all' ? activityLog : activityLog.filter(e => e.category===logFilter);
+  if (!filtered.length) { el.innerHTML='<div class="log-empty"><div style="font-size:3rem;margin-bottom:1rem;">📋</div><p>No activity recorded yet.</p></div>'; return; }
+  el.innerHTML = filtered.map(e => {
+    const d = new Date(e.timestamp);
+    const ts = d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="log-entry"><div class="log-dot ${e.type}"></div><div class="log-body"><div class="log-action">${e.action}</div>${e.detail?`<div class="log-meta">${e.detail}</div>`:''}</div><div class="log-time">${ts}</div></div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════
+// LOGO — URL TAB
+// ═══════════════════════════════════
+function switchLogoTab(tab) {
+  document.getElementById('logo-tab-url').style.display = tab==='url' ? 'block' : 'none';
+  document.getElementById('logo-tab-file').style.display = tab==='file' ? 'block' : 'none';
+  document.getElementById('logo-tab-url-btn').classList.toggle('active', tab==='url');
+  document.getElementById('logo-tab-file-btn').classList.toggle('active', tab==='file');
+}
+
+function previewLogoFromUrl(url) {
+  const preview = document.getElementById('logo-url-preview');
+  if (url && url.startsWith('http')) {
+    preview.src = url;
+    preview.style.display = 'block';
+    preview.onerror = () => { preview.style.display='none'; };
+  } else {
+    preview.style.display = 'none';
+  }
+}
+
+function saveLogoFromUrl() {
+  const url = document.getElementById('logo-url-input').value.trim();
+  if (!url || !url.startsWith('http')) { showToast('Please enter a valid image URL starting with http','error'); return; }
+  logoSrc = url;
+  saveLogo();
+  applyLogo();
+  logAction('Logo updated via URL', url.substring(0,60)+'...', 'success', 'branding');
+  showToast('Logo saved! ✅ Visible on all devices when using a URL.','success');
+}
+
+function handleLogoFileUpload(event) {
+  const file = event.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    logoSrc = e.target.result;
+    saveLogo();
+    applyLogo();
+    logAction('Logo updated via file upload', file.name + ' (device only)', 'warning', 'branding');
+    showToast('Logo saved on this device. Use URL tab for all visitors.','');
+    const preview = document.getElementById('logo-file-preview');
+    const zone = document.getElementById('logo-upload-zone');
+    if (preview) { preview.src = e.target.result; preview.style.display='block'; }
+    if (zone) zone.classList.add('has-image');
+  };
+  reader.readAsDataURL(file);
+}
+
+function applyLogo() {
+  const navImg = document.getElementById('nav-logo-img');
+  const navPh = document.getElementById('nav-logo-placeholder');
+  if (logoSrc) {
+    navImg.src = logoSrc; navImg.style.display='block'; navPh.style.display='none';
+  } else {
+    navImg.style.display='none'; navPh.style.display='block';
+  }
+  const curImg = document.getElementById('logo-current-img');
+  const curPh = document.getElementById('logo-current-placeholder');
+  const srcLabel = document.getElementById('logo-source-label');
+  if (logoSrc) {
+    if (curImg) { curImg.src=logoSrc; curImg.style.display='block'; }
+    if (curPh) curPh.style.display='none';
+    if (srcLabel) srcLabel.textContent = logoSrc.startsWith('http') ? '✅ URL image — visible to all visitors' : '⚠️ File upload — this device only';
+  } else {
+    if (curImg) curImg.style.display='none';
+    if (curPh) curPh.style.display='block';
+    if (srcLabel) srcLabel.textContent = 'No logo set — using default icon';
+  }
+  // Also update url input if set
+  const urlInput = document.getElementById('logo-url-input');
+  if (urlInput && logoSrc && logoSrc.startsWith('http')) urlInput.value = logoSrc;
+}
+
+function removeLogo() {
+  logoSrc = ''; saveLogo(); applyLogo();
+  logAction('Logo removed','','warning','branding');
+  showToast('Logo removed.','');
+}
+
+// ═══════════════════════════════════
+// HERO SLIDES — URL ADD with FIT PREVIEW
+// ═══════════════════════════════════
+function previewSlideFit(url) {
+  const wrap = document.getElementById('slide-fit-preview-wrap');
+  const img = document.getElementById('slide-fit-preview-img');
+  if (url && url.trim().startsWith('http')) {
+    img.src = url.trim();
+    img.onerror = () => { wrap.classList.remove('show'); };
+    img.onload = () => { wrap.classList.add('show'); };
+    setSlideFitMode(pendingSlideFit);
+  } else {
+    wrap.classList.remove('show');
+  }
+}
+
+function setSlideFitMode(mode) {
+  pendingSlideFit = mode;
+  const img = document.getElementById('slide-fit-preview-img');
+  img.style.objectFit = mode;
+  document.getElementById('fit-cover-btn').classList.toggle('active', mode==='cover');
+  document.getElementById('fit-contain-btn').classList.toggle('active', mode==='contain');
+}
+
+const slideUrlInput = () => document.getElementById('slide-url-input');
+
+function addSlideFromUrl() {
+  const url = (slideUrlInput()?.value || '').trim();
+  if (!url || !url.startsWith('http')) { showToast('Please enter a valid image URL','error'); return; }
+  if (heroSlides.length >= 8) { showToast('Maximum 8 photos allowed.','error'); return; }
+  heroSlides.push({id: Date.now()+Math.random(), src: url, label: 'Photo '+(heroSlides.length+1), isUrl: true, fit: pendingSlideFit});
+  saveSlides();
+  renderAdminHeroSlides();
+  renderHeroSlideshow();
+  if (slideUrlInput()) slideUrlInput().value = '';
+  document.getElementById('slide-fit-preview-wrap').classList.remove('show');
+  pendingSlideFit = 'cover';
+  logAction('Hero photo added via URL', url.substring(0,60)+` (fit: ${heroSlides[heroSlides.length-1].fit})`, 'success','branding');
+  showToast('Photo added! ✅ Visible to all visitors, fitted for the best view.','success');
+}
+
+async function handleHeroSlideUpload(event) {
+  const files = Array.from(event.target.files);
+  const allowed = Math.min(files.length, 8 - heroSlides.length);
+  if (allowed===0) { showToast('Maximum 8 photos allowed.','error'); return; }
+  let processed = 0;
+  for (const file of files.slice(0, allowed)) {
+    await new Promise(resolve => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        heroSlides.push({id:Date.now()+Math.random(), src:e.target.result, label:file.name, isUrl:false, fit:'cover'});
+        processed++;
+        resolve();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  saveSlides();
+  renderAdminHeroSlides();
+  renderHeroSlideshow();
+  logAction('Hero photo(s) uploaded from file', `${processed} photo(s) — device only`, 'warning','branding');
+  showToast(`${processed} photo(s) added (device only). Use URL for all visitors.`,'');
+}
+
+function removeHeroSlide(idx) {
+  const name = heroSlides[idx]?.label || 'Photo';
+  heroSlides.splice(idx, 1);
+  if (heroSlideIndex >= heroSlides.length) heroSlideIndex = Math.max(0, heroSlides.length-1);
+  saveSlides();
+  renderAdminHeroSlides();
+  renderHeroSlideshow();
+  logAction('Hero photo removed', name, 'warning','branding');
+  showToast('Photo removed.','');
+}
+
+function openEditSlideFit(idx) {
+  editingSlideIdx = idx;
+  const s = heroSlides[idx]; if (!s) return;
+  editSlideFit = s.fit || 'cover';
+  const img = document.getElementById('edit-slide-preview-img');
+  img.src = s.src;
+  img.style.objectFit = editSlideFit;
+  document.getElementById('edit-fit-cover-btn').classList.toggle('active', editSlideFit==='cover');
+  document.getElementById('edit-fit-contain-btn').classList.toggle('active', editSlideFit==='contain');
+  document.getElementById('edit-slide-modal').classList.add('open');
+}
+function setEditSlideFitMode(mode) {
+  editSlideFit = mode;
+  document.getElementById('edit-slide-preview-img').style.objectFit = mode;
+  document.getElementById('edit-fit-cover-btn').classList.toggle('active', mode==='cover');
+  document.getElementById('edit-fit-contain-btn').classList.toggle('active', mode==='contain');
+}
+function saveEditSlideFit() {
+  if (editingSlideIdx===null) return;
+  heroSlides[editingSlideIdx].fit = editSlideFit;
+  saveSlides();
+  renderAdminHeroSlides();
+  renderHeroSlideshow();
+  closeModal('edit-slide-modal');
+  logAction('Hero photo fit adjusted', `Photo ${editingSlideIdx+1} → ${editSlideFit}`, 'info','branding');
+  showToast('Fit updated!','success');
+}
+
+function renderAdminHeroSlides() {
+  const el = document.getElementById('hero-slides-admin'); if (!el) return;
+  el.innerHTML = heroSlides.map((s,i) => `
+    <div class="slide-thumb">
+      <img src="${s.src}" alt="Slide ${i+1}" style="object-fit:${s.fit||'cover'};" onerror="this.style.opacity='.3'">
+      <button class="slide-remove" onclick="removeHeroSlide(${i})" title="Remove">✕</button>
+      <div class="slide-label" style="display:flex;justify-content:space-between;align-items:center;padding:.2rem .4rem;">
+        <span>${s.isUrl ? '🔗' : '📁'} ${i+1} · ${s.fit==='contain'?'Fit':'Fill'}</span>
+        <button onclick="openEditSlideFit(${i})" title="Adjust fit" style="background:none;border:none;color:var(--teal-light);cursor:pointer;font-size:.8rem;">🔁</button>
+      </div>
+    </div>`).join('');
+  const lbl = document.getElementById('slide-count-label');
+  if (lbl) lbl.textContent = heroSlides.length + ' / 8 photos  |  🔗 = URL (all devices)  📁 = File (this device only)  |  🔁 = adjust fit';
+}
+
+// ═══════════════════════════════════
+// PRODUCT IMAGE — URL + File tabs
+// ═══════════════════════════════════
+function switchProdImgTab(tab) {
+  document.getElementById('prod-img-tab-url').style.display = tab==='url' ? 'block' : 'none';
+  document.getElementById('prod-img-tab-file').style.display = tab==='file' ? 'block' : 'none';
+  document.getElementById('prod-tab-url-btn').classList.toggle('active', tab==='url');
+  document.getElementById('prod-tab-file-btn').classList.toggle('active', tab==='file');
+}
+
+function previewProdFromUrl(url) {
+  const preview = document.getElementById('ap-url-preview');
+  if (url && url.startsWith('http')) {
+    preview.src = url; preview.style.display='block';
+    preview.onerror = () => { preview.style.display='none'; };
+    document.getElementById('ap-img-data').value = url;
+  } else {
+    preview.style.display='none';
+    document.getElementById('ap-img-data').value='';
+  }
+}
+
+function handleProductImgUpload(event) {
+  const file = event.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('ap-img-data').value = e.target.result;
+    const preview = document.getElementById('ap-img-preview');
+    const zone = document.getElementById('prod-img-upload-zone');
+    preview.src = e.target.result; preview.style.display='block';
+    zone.classList.add('has-image');
+  };
+  reader.readAsDataURL(file);
+}
+
+// ═══════════════════════════════════
+// PRODUCT COLOUR VARIANTS (admin form)
+// Each variant: {name, color, img, imgTab:'url'|'file'}
+// ═══════════════════════════════════
+let currentVariants = [];
+
+function renderVariantsList() {
+  const el = document.getElementById('ap-variants-list'); if (!el) return;
+  el.innerHTML = currentVariants.map((v,i) => {
+    const tab = v.imgTab || (v.img && !v.img.startsWith('http') && v.img.startsWith('data:') ? 'file' : 'url');
+    const hasImg = !!v.img;
+    const showUrl = tab==='url';
+    return `
+    <div class="variant-row">
+      <input type="color" value="${v.color||'#2ab8a8'}" oninput="updateVariant(${i},'color',this.value)" title="Colour swatch">
+      <div>
+        <input type="text" placeholder="Colour name (e.g. Midnight Black)" value="${(v.name||'').replace(/"/g,'&quot;')}" oninput="updateVariant(${i},'name',this.value)">
+        <div class="variant-img-row">
+          <div class="variant-img-tabs">
+            <button type="button" class="variant-img-tab-btn ${showUrl?'active':''}" onclick="setVariantImgTab(${i},'url')">🔗 URL</button>
+            <button type="button" class="variant-img-tab-btn ${!showUrl?'active':''}" onclick="setVariantImgTab(${i},'file')">📤 Upload</button>
+          </div>
+          ${showUrl ? `
+            <div class="variant-img-url-wrap">
+              <input type="url" placeholder="Photo URL for ${v.name?v.name:'this colour'} (optional)" value="${(v.img||'').replace(/"/g,'&quot;')}" oninput="updateVariantImgUrl(${i},this.value)" style="flex:1;">
+              <img class="variant-img-preview" id="variant-img-preview-${i}" src="${hasImg?v.img:''}" style="display:${hasImg?'block':'none'};" onerror="this.style.display='none'">
+            </div>
+          ` : `
+            <div class="variant-img-upload-zone ${hasImg && tab==='file' ? 'has-image':''}" id="variant-upload-zone-${i}">
+              <input type="file" accept="image/*" onchange="handleVariantFileUpload(${i},event)">
+              ${hasImg && tab==='file' ? `<img class="variant-img-preview" src="${v.img}" style="display:block;margin:0 auto;">` : `<span>📸 Click to upload photo (this device only)</span>`}
+            </div>
+          `}
+        </div>
+      </div>
+      <button type="button" class="variant-remove-btn" onclick="removeVariantRow(${i})" title="Remove this colour">✕</button>
+    </div>`;
+  }).join('');
+}
+function addVariantRow() {
+  currentVariants.push({name:'', color:'#2ab8a8', img:'', imgTab:'url'});
+  renderVariantsList();
+}
+function updateVariant(idx, field, val) {
+  if (!currentVariants[idx]) return;
+  currentVariants[idx][field] = val;
+  if (field==='name') renderVariantsList();
+}
+function setVariantImgTab(idx, tab) {
+  if (!currentVariants[idx]) return;
+  currentVariants[idx].imgTab = tab;
+  renderVariantsList();
+}
+function updateVariantImgUrl(idx, val) {
+  if (!currentVariants[idx]) return;
+  currentVariants[idx].img = val.trim();
+  currentVariants[idx].imgTab = 'url';
+  const preview = document.getElementById('variant-img-preview-'+idx);
+  if (preview) {
+    if (val && val.trim().startsWith('http')) { preview.src = val.trim(); preview.style.display='block'; }
+    else preview.style.display='none';
+  }
+}
+function handleVariantFileUpload(idx, event) {
+  const file = event.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    currentVariants[idx].img = e.target.result;
+    currentVariants[idx].imgTab = 'file';
+    renderVariantsList();
+  };
+  reader.readAsDataURL(file);
+}
+function removeVariantRow(idx) {
+  currentVariants.splice(idx,1);
+  renderVariantsList();
+}
+
+// ═══════════════════════════════════
+// SLIDESHOW
+// ═══════════════════════════════════
+const DEFAULT_DROP_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#eafffb" d="M12 2C12 2 5 11.2 5 15.5C5 19.6 8.1 22 12 22C15.9 22 19 19.6 19 15.5C19 11.2 12 2 12 2Z"/><path fill="#7eded8" opacity="0.5" d="M12 6.5C12 6.5 8.5 12 8.5 15C8.5 17.2 10 18.8 12 18.8C14 18.8 15.5 17.2 15.5 15C15.5 12 12 6.5 12 6.5Z"/></svg>`;
+
+function renderHeroSlideshow() {
+  const container = document.getElementById('hero-slideshow');
+  const dotsEl = document.getElementById('slide-dots');
+  if (!container) return;
+  container.innerHTML = '';
+  if (dotsEl) dotsEl.innerHTML = '';
+  if (!heroSlides.length) {
+    container.innerHTML = `<div class="slide active"><div class="slide-default">${DEFAULT_DROP_SVG}</div></div>`;
+    return;
+  }
+  heroSlides.forEach((s,i) => {
+    const slide = document.createElement('div');
+    slide.className = 'slide'+(i===heroSlideIndex?' active':'');
+    slide.innerHTML = `<img src="${s.src}" alt="Hero image ${i+1}" style="object-fit:${s.fit||'cover'};" onerror="this.parentElement.innerHTML='<div class=\\'slide-default\\'>${DEFAULT_DROP_SVG.replace(/'/g,"\\'")}</div>'">`;
+    container.appendChild(slide);
+    if (dotsEl) {
+      const dot = document.createElement('button');
+      dot.className = 'slide-dot'+(i===heroSlideIndex?' active':'');
+      dot.onclick = () => goToSlide(i);
+      dotsEl.appendChild(dot);
+    }
+  });
+  if (heroSlides.length > 1) {
+    const counter = document.createElement('div');
+    counter.className='slide-counter'; counter.id='slide-counter';
+    counter.textContent = (heroSlideIndex+1)+' / '+heroSlides.length;
+    container.appendChild(counter);
+  }
+  startSlideTimer();
+}
+
+function goToSlide(idx) {
+  const slides = document.querySelectorAll('#hero-slideshow .slide');
+  const dots = document.querySelectorAll('#slide-dots .slide-dot');
+  if (!slides.length) return;
+  slides[heroSlideIndex]?.classList.remove('active');
+  dots[heroSlideIndex]?.classList.remove('active');
+  heroSlideIndex = ((idx % heroSlides.length)+heroSlides.length) % heroSlides.length;
+  slides[heroSlideIndex]?.classList.add('active');
+  dots[heroSlideIndex]?.classList.add('active');
+  const counter = document.getElementById('slide-counter');
+  if (counter) counter.textContent = (heroSlideIndex+1)+' / '+heroSlides.length;
+}
+
+function startSlideTimer() {
+  if (heroSlideTimer) clearInterval(heroSlideTimer);
+  if (heroSlides.length > 1) heroSlideTimer = setInterval(() => goToSlide(heroSlideIndex+1), 4000);
+}
+
+// ═══════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-'+page);
+  if (target) { target.classList.add('active'); window.scrollTo(0,0); }
+  const isAdmin = ['admin','admin-login'].includes(page);
+  document.getElementById('navbar').style.display = isAdmin ? 'none' : 'block';
+  document.getElementById('site-footer').style.display = isAdmin ? 'none' : 'block';
+  document.getElementById('wa-float').style.display = isAdmin ? 'none' : 'flex';
+  document.querySelectorAll('[data-page]').forEach(a => { a.classList.toggle('active', a.dataset.page===page); });
+  if (page==='shop') renderShopProducts();
+  if (page==='home') { renderHomeProducts(); renderHeroSlideshow(); }
+  if (page==='cart') renderCart();
+  if (page==='admin') { if (!adminLoggedIn) { navigate('admin-login'); return; } renderAdminDashboard(); }
+  if (page==='admin-login' && adminLoggedIn) { navigate('admin'); }
+  if (page==='contact') applyContactPrefill();
+}
+
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast '+(type||'');
+  setTimeout(() => t.classList.add('show'), 50);
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ═══════════════════════════════════
+// PRODUCT SEARCH (navbar quick search)
+// ═══════════════════════════════════
+function navSearchInput(q, isMobile=false) {
+  const resultsId = isMobile ? 'nav-search-results-mobile' : 'nav-search-results';
+  const el = document.getElementById(resultsId); if (!el) return;
+  q = (q||'').trim().toLowerCase();
+  if (!q) { el.classList.remove('open'); el.innerHTML=''; return; }
+  const matches = products.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    (p.desc||'').toLowerCase().includes(q) ||
+    catLabel(p.cat).toLowerCase().includes(q)
+  ).slice(0,6);
+  if (!matches.length) {
+    el.innerHTML = '<div class="nsr-empty">No products found.</div>';
+    el.classList.add('open');
+    return;
+  }
+  el.innerHTML = matches.map(p => `
+    <div class="nsr-item" onclick="goToProductFromSearch(${p.id})">
+      <div class="nsr-thumb">${p.img?`<img src="${p.img}" onerror="this.style.display='none'">`:p.icon||'💧'}</div>
+      <div><div class="nsr-name">${p.name}</div><div class="nsr-price">₹${p.price.toLocaleString('en-IN')}</div></div>
+    </div>`).join('');
+  el.classList.add('open');
+}
+function catLabel(cat) { return cat==='ro'?'RO Purifier':cat==='uv'?'UV System':cat==='filter'?'Filter Cartridge':'Accessory'; }
+function goToProductFromSearch(pid) {
+  document.getElementById('nav-search-results').classList.remove('open');
+  document.getElementById('nav-search-results-mobile').classList.remove('open');
+  navigate('shop');
+  setTimeout(() => {
+    document.getElementById('shop-search-input').value = products.find(p=>p.id===pid)?.name || '';
+    filterShop();
+    document.querySelector('.shop-layout')?.scrollIntoView({behavior:'smooth'});
+  }, 60);
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-search-wrap')) document.getElementById('nav-search-results')?.classList.remove('open');
+});
+
+function clearShopSearch() {
+  document.getElementById('shop-search-input').value='';
+  filterShop();
+}
+
+// ═══════════════════════════════════
+// PRODUCTS
+// ═══════════════════════════════════
+function productCard(p) {
+  const disc = p.orig ? Math.round((1-p.price/p.orig)*100) : 0;
+  const variants = p.variants || [];
+  const selIdx = selectedColorByProduct[p.id] ?? null;
+  const activeImg = (selIdx!==null && variants[selIdx] && variants[selIdx].img) ? variants[selIdx].img : p.img;
+  const imgHtml = activeImg
+    ? `<img src="${activeImg}" alt="${p.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">`
+    : `<span class="prod-icon-fallback">${p.icon||'💧'}</span>`;
+  const colorDots = variants.length ? `<div class="prod-colors">
+      <span class="pc-label">Colour:</span>
+      ${variants.map((v,i)=>`<button type="button" class="color-dot${selIdx===i?' active':''}" style="background:${v.color||'#ccc'};" title="${v.name||''}" onclick="selectColor(event,${p.id},${i})"></button>`).join('')}
+    </div>` : '';
+  return `<div class="prod-card" data-cat="${p.cat}" data-price="${p.price}" data-name="${p.name.toLowerCase()}" data-desc="${(p.desc||'').toLowerCase()}">
+    <div class="prod-img">${imgHtml}${activeImg?'':''}${p.badge?`<span class="prod-badge">${p.badge}</span>`:''}
+    </div>
+    <div class="prod-body">
+      <div class="prod-name">${p.name}</div>
+      <div class="prod-desc">${p.desc}</div>
+      <div class="prod-price">
+        <span class="now">₹${p.price.toLocaleString('en-IN')}</span>
+        ${p.orig?`<span class="was">₹${p.orig.toLocaleString('en-IN')}</span><span class="save">${disc}% off</span>`:''}
+      </div>
+      ${colorDots}
+      <div class="prod-actions">
+        <button class="btn-cart" onclick="enquireProduct(${p.id})">Enquire Now</button>
+        <button class="btn-wish" title="Wishlist" onclick="addToCart(${p.id})">🤍</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function selectColor(evt, pid, idx) {
+  evt.stopPropagation();
+  if (selectedColorByProduct[pid] === idx) { delete selectedColorByProduct[pid]; }
+  else { selectedColorByProduct[pid] = idx; }
+  // Re-render whichever grid is visible
+  if (document.getElementById('page-home').classList.contains('active')) renderHomeProducts();
+  if (document.getElementById('page-shop').classList.contains('active')) renderShopProducts();
+}
+
+function renderHomeProducts() {
+  const el = document.getElementById('home-products'); if (!el) return;
+  el.innerHTML = products.filter(p=>p.badge).slice(0,4).map(p=>productCard(p)).join('');
+}
+
+function renderShopProducts() {
+  const el = document.getElementById('shop-products'); if (!el) return;
+  const maxPrice = parseInt(document.querySelector('.price-range')?.value||30000);
+  const searchQ = (document.getElementById('shop-search-input')?.value||'').trim().toLowerCase();
+  const clearBtn = document.getElementById('shop-search-clear');
+  if (clearBtn) clearBtn.style.display = searchQ ? 'block' : 'none';
+  let prods = [...products];
+  if (shopFilter!=='all') prods = prods.filter(p=>p.cat===shopFilter);
+  prods = prods.filter(p=>p.price<=maxPrice);
+  if (searchQ) {
+    prods = prods.filter(p =>
+      p.name.toLowerCase().includes(searchQ) ||
+      (p.desc||'').toLowerCase().includes(searchQ) ||
+      (p.features||'').toLowerCase().includes(searchQ) ||
+      catLabel(p.cat).toLowerCase().includes(searchQ)
+    );
+  }
+  el.innerHTML = prods.length ? prods.map(p=>productCard(p)).join('') : `<div style="text-align:center;padding:3rem;color:var(--text3);grid-column:1/-1;"><div style="font-size:3rem;margin-bottom:1rem;">🔍</div><p>No products found${searchQ?' for "'+searchQ+'"':''}.</p></div>`;
+}
+
+function setFilter(f,btn) {
+  shopFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); renderShopProducts();
+}
+function filterShop() { renderShopProducts(); }
+
+// ═══════════════════════════════════
+// PRODUCT ENQUIRY → CONTACT (replaces order/payment flow)
+// ═══════════════════════════════════
+function enquireProduct(pid) {
+  const p = products.find(x=>x.id===pid); if (!p) return;
+  prefillProduct = p;
+  navigate('contact');
+}
+
+function applyContactPrefill() {
+  const note = document.getElementById('contact-prefill-note');
+  if (prefillProduct) {
+    note.style.display = 'block';
+    note.textContent = `📦 Enquiring about: ${prefillProduct.name} (₹${prefillProduct.price.toLocaleString('en-IN')}) — fill in your details and we'll get back to you. No payment is required to enquire.`;
+    const msgEl = document.getElementById('cf-msg');
+    if (msgEl && !msgEl.value) msgEl.value = `I'm interested in the ${prefillProduct.name}. Please share more details and availability.`;
+    const svcEl = document.getElementById('cf-service');
+    if (svcEl) svcEl.value = 'Product Enquiry';
+    prefillProduct = null;
+  } else {
+    note.style.display = 'none';
+  }
+}
+
+// ═══════════════════════════════════
+// CART (wishlist-style reference only — no checkout/payment)
+// ═══════════════════════════════════
+function addToCart(pid) {
+  const p = products.find(x=>x.id===pid); if (!p) return;
+  const selIdx = selectedColorByProduct[pid];
+  const variant = (selIdx!==undefined && p.variants && p.variants[selIdx]) ? p.variants[selIdx] : null;
+  const cartKey = pid + (variant ? '-'+variant.name : '');
+  const existing = cart.find(x=>x.cartKey===cartKey);
+  if (existing) existing.qty++;
+  else cart.push({...p,qty:1,cartKey,colorName:variant?variant.name:null,colorHex:variant?variant.color:null,img:(variant&&variant.img)?variant.img:p.img});
+  updateCartBadge();
+  showToast(`${p.name}${variant?' ('+variant.name+')':''} added to your list!`,'success');
+}
+function updateCartBadge() {
+  document.getElementById('cart-count').textContent = cart.reduce((a,b)=>a+b.qty,0);
+}
+function removeFromCart(key) { cart=cart.filter(x=>x.cartKey!==key); updateCartBadge(); renderCart(); }
+function changeQty(key,delta) {
+  const item=cart.find(x=>x.cartKey===key); if (!item) return;
+  item.qty+=delta;
+  if (item.qty<1) removeFromCart(key); else renderCart();
+  updateCartBadge();
+}
+function renderCart() {
+  const el=document.getElementById('cart-content'); if (!el) return;
+  if (!cart.length) {
+    el.innerHTML=`<div class="empty-cart"><div class="ec-icon">🛒</div><h3 style="color:var(--primary);font-family:'Playfair Display',serif;margin-bottom:.5rem;">Your list is empty</h3><p>Browse products and tap the heart icon to save items here for reference.</p><button class="btn-primary" onclick="navigate('shop')">Browse Products</button></div>`;
+    return;
+  }
+  const subtotal=cart.reduce((a,b)=>a+b.price*b.qty,0);
+  el.innerHTML=`<div class="cart-layout">
+    <div class="cart-items">
+      <h2>Saved Items (${cart.length})</h2>
+      ${cart.map(item=>{
+        const imgContent=item.img?`<img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'">`:`<span style="font-size:2.2rem;">${item.icon}</span>`;
+        return `<div class="cart-item">
+          <div class="cart-item-img">${imgContent}</div>
+          <div><div class="cart-item-name">${item.name}</div>
+          ${item.colorName?`<div class="cart-item-color"><span class="ci-dot" style="background:${item.colorHex}"></span>${item.colorName}</div>`:''}
+          <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}</div>
+          <div class="qty-ctrl"><button class="qty-btn" onclick="changeQty('${item.cartKey}',-1)">−</button><span class="qty-num">${item.qty}</span><button class="qty-btn" onclick="changeQty('${item.cartKey}',1)">+</button></div></div>
+          <button class="cart-remove" onclick="removeFromCart('${item.cartKey}')">🗑️</button>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="cart-summary">
+      <h3>Summary</h3>
+      <div class="cart-enquire-note">💬 We don't process payments online. Submit an enquiry and our team will confirm pricing, availability, and delivery with you directly.</div>
+      <div class="summary-row"><span>Items</span><span>${cart.reduce((a,b)=>a+b.qty,0)}</span></div>
+      <div class="summary-row total"><span>Estimated Total</span><span style="color:var(--accent)">₹${subtotal.toLocaleString('en-IN')}</span></div>
+      <button class="btn-primary" style="width:100%;padding:1rem;font-size:1rem;" onclick="sendCartToEnquiry()">Send Enquiry for These Items →</button>
+      <button class="btn-outline" style="width:100%;margin-top:.8rem;border-color:var(--border);color:var(--text2);" onclick="navigate('shop')">Continue Shopping</button>
+    </div>
+  </div>`;
+}
+
+function sendCartToEnquiry() {
+  if (!cart.length) return;
+  prefillProduct = {name: cart.map(c=>c.name+(c.colorName?' ('+c.colorName+')':'')).join(', '), price: cart.reduce((a,b)=>a+b.price*b.qty,0)};
+  navigate('contact');
+}
+
+// ═══════════════════════════════════
+// CONTACT
+// ═══════════════════════════════════
+function submitContact() {
+  const name=document.getElementById('cf-name').value.trim();
+  const phone=document.getElementById('cf-phone').value.trim();
+  if (!name||!phone) { showToast('Please fill in required fields.','error'); return; }
+  const service=document.getElementById('cf-service').value;
+  const newSR={id:'SR-'+String(100+serviceRequests.length+5),name,phone,city:document.getElementById('cf-city').value||'N/A',service,status:'pending',date:new Date().toISOString().split('T')[0]};
+  serviceRequests.unshift(newSR); saveServices();
+  logAction('New service enquiry submitted',`${name} – ${service}`,'info','service');
+  ['cf-name','cf-phone','cf-email','cf-city','cf-msg'].forEach(id=>{const el=document.getElementById(id);if(el) el.value='';});
+  document.getElementById('contact-prefill-note').style.display='none';
+  showToast("Enquiry submitted! We'll contact you within 2 hours.",'success');
+}
+
+// ═══════════════════════════════════
+// ADMIN AUTH
+// ═══════════════════════════════════
+function adminLogin() {
+  const u=document.getElementById('admin-user').value;
+  const p=document.getElementById('admin-pass').value;
+  if (u==='admin'&&p==='admin123') {
+    adminLoggedIn=true;
+    logAction('Admin logged in','User: admin','info','auth');
+    navigate('admin');
+  } else {
+    document.getElementById('login-err').style.display='block';
+    logAction('Failed login attempt','Invalid credentials entered','danger','auth');
+  }
+}
+function adminLogout() {
+  logAction('Admin logged out','','info','auth');
+  adminLoggedIn=false; navigate('home');
+}
+
+// ═══════════════════════════════════
+// ADMIN PANELS
+// ═══════════════════════════════════
+function showAdminPanel(panel,el) {
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('admin-'+panel).classList.add('active');
+  if (el) el.classList.add('active');
+  const renderers={orders:renderOrders,products:renderAdminProducts,customers:renderCustomers,services:renderServiceRequests,inventory:renderInventory,reports:renderReports,dashboard:renderAdminDashboard,branding:renderAdminBranding,activitylog:renderActivityLog,siteinfo:loadSiteInfoForm};
+  if (renderers[panel]) renderers[panel]();
+}
+
+function renderAdminBranding() {
+  renderAdminHeroSlides();
+  applyLogo();
+}
+
+function renderAdminDashboard() {
+  const now=new Date();
+  const el=document.getElementById('admin-date');
+  if (el) el.textContent=now.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const totalRev=orders.reduce((a,b)=>a+(b.status!=='cancelled'?b.amount:0),0);
+  const pending=orders.filter(o=>o.status==='pending').length;
+  setStat('stat-revenue','₹'+totalRev.toLocaleString('en-IN'));
+  setStat('stat-orders',orders.length);
+  setStat('stat-services',serviceRequests.length);
+  setStat('stat-pending',pending);
+  const notif=document.getElementById('order-notif');
+  if (notif) notif.style.display=pending>0?'inline-block':'none';
+  renderRevenueChart();
+  renderStatusSummary();
+  const tbody=document.getElementById('recent-orders-table');
+  if (tbody) tbody.innerHTML=orders.slice(0,5).map(o=>`<tr><td><strong>${o.id}</strong></td><td>${o.customer}</td><td>${o.product.slice(0,25)}${o.product.length>25?'...':''}</td><td>₹${o.amount.toLocaleString('en-IN')}</td><td>${statusBadge(o.status)}</td><td>${o.date}</td></tr>`).join('');
+}
+
+function setStat(id,val) { const el=document.getElementById(id); if(el) el.textContent=val; }
+
+function renderRevenueChart() {
+  const el=document.getElementById('revenue-chart'); if (!el) return;
+  const months=['Jan','Feb','Mar','Apr','May','Jun'];
+  const data=[45000,62000,58000,71000,89000,54000];
+  const max=Math.max(...data);
+  el.innerHTML=months.map((m,i)=>`<div class="bar-wrap"><div class="bar" style="height:${Math.round(data[i]/max*120)}px;background:linear-gradient(to top,#0a3d35,#2ab8a8);" title="₹${data[i].toLocaleString('en-IN')}"></div><span>${m}</span></div>`).join('');
+}
+
+function renderStatusSummary() {
+  const el=document.getElementById('status-summary'); if (!el) return;
+  const statuses=['pending','confirmed','shipped','delivered','cancelled'];
+  const colors={pending:'#e07b2a',confirmed:'#1a3a8b',shipped:'#3a1a8b',delivered:'#2a6016',cancelled:'#8b1a1a'};
+  el.innerHTML=statuses.map(s=>{
+    const count=orders.filter(o=>o.status===s).length;
+    const pct=orders.length?Math.round(count/orders.length*100):0;
+    return `<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;">
+      <span style="font-size:.8rem;font-weight:700;text-transform:capitalize;min-width:70px;color:${colors[s]}">${s}</span>
+      <div style="flex:1;height:8px;background:var(--bg2);border-radius:4px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:${colors[s]};border-radius:4px;"></div></div>
+      <span style="font-size:.8rem;font-weight:700;color:var(--text2);min-width:30px;">${count}</span>
+    </div>`;
+  }).join('');
+}
+
+function statusBadge(s) { return `<span class="status-badge ${s}">${s}</span>`; }
+
+function renderOrders() {
+  const tbody=document.getElementById('orders-table'); if (!tbody) return;
+  const sf=document.getElementById('order-status-filter')?.value||'all';
+  const search=document.getElementById('order-search')?.value.toLowerCase()||'';
+  let filtered=orders;
+  if (sf!=='all') filtered=filtered.filter(o=>o.status===sf);
+  if (search) filtered=filtered.filter(o=>o.customer.toLowerCase().includes(search)||o.id.toLowerCase().includes(search));
+  tbody.innerHTML=filtered.map(o=>`<tr>
+    <td><strong>${o.id}</strong></td><td>${o.customer}</td><td>${o.phone}</td>
+    <td>${o.product.slice(0,22)}${o.product.length>22?'...':''}</td>
+    <td>${o.qty}</td><td>₹${o.amount.toLocaleString('en-IN')}</td>
+    <td>${statusBadge(o.status)}</td><td>${o.date}</td>
+    <td>
+      <button class="action-btn" onclick="viewOrder('${o.id}')">View</button>
+      <button class="action-btn" onclick="editOrder('${o.id}')">Edit</button>
+      <button class="action-btn del" onclick="deleteOrder('${o.id}')">Delete</button>
+    </td>
+  </tr>`).join('');
+}
+
+function viewOrder(id) {
+  const o=orders.find(x=>x.id===id); if (!o) return;
+  document.getElementById('order-modal-title').textContent='Order Details – '+id;
+  document.getElementById('order-modal-body').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div><p style="font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);font-weight:700;">Customer</p><p style="font-weight:600;color:var(--primary);">${o.customer}</p></div>
+      <div><p style="font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);font-weight:700;">Phone</p><p>${o.phone}</p></div>
+      <div><p style="font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);font-weight:700;">City</p><p>${o.city}</p></div>
+      <div><p style="font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);font-weight:700;">Date</p><p>${o.date}</p></div>
+      <div style="grid-column:1/-1;"><p style="font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);font-weight:700;">Product</p><p>${o.product}</p></div>
+      <div><p style="font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);font-weight:700;">Amount</p><p style="font-size:1.1rem;font-weight:700;color:var(--accent);">₹${o.amount.toLocaleString('en-IN')}</p></div>
+      <div><p style="font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);font-weight:700;">Status</p>${statusBadge(o.status)}</div>
+    </div>`;
+  document.getElementById('order-modal-footer').innerHTML=`<button class="btn-primary" onclick="editOrder('${id}');closeModal('order-modal')">Edit Order</button><button class="btn-outline" style="border-color:var(--border);color:var(--text2);" onclick="closeModal('order-modal')">Close</button>`;
+  document.getElementById('order-modal').classList.add('open');
+}
+
+function editOrder(id) {
+  const o=orders.find(x=>x.id===id); if (!o) return;
+  document.getElementById('order-modal-title').textContent='Edit Order – '+id;
+  document.getElementById('order-modal-body').innerHTML=`
+    <div class="form-group"><label>Customer Name</label><input type="text" id="eo-name" value="${o.customer}" style="width:100%;padding:.8rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.9rem;font-family:'DM Sans',sans-serif;"></div>
+    <div class="form-group"><label>Phone</label><input type="text" id="eo-phone" value="${o.phone}" style="width:100%;padding:.8rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.9rem;font-family:'DM Sans',sans-serif;"></div>
+    <div class="form-group"><label>Update Status</label><select id="eo-status" class="status-select" style="width:100%;">
+      <option value="pending" ${o.status==='pending'?'selected':''}>Pending</option>
+      <option value="confirmed" ${o.status==='confirmed'?'selected':''}>Confirmed</option>
+      <option value="shipped" ${o.status==='shipped'?'selected':''}>Shipped</option>
+      <option value="delivered" ${o.status==='delivered'?'selected':''}>Delivered</option>
+      <option value="cancelled" ${o.status==='cancelled'?'selected':''}>Cancelled</option>
+    </select></div>
+    <div class="form-group"><label>Notes</label><textarea id="eo-notes" style="width:100%;padding:.8rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.9rem;min-height:70px;font-family:'DM Sans',sans-serif;">${o.notes||''}</textarea></div>`;
+  document.getElementById('order-modal-footer').innerHTML=`<button class="btn-primary" onclick="saveOrderEdit('${id}')">Save Changes</button><button class="btn-outline" style="border-color:var(--border);color:var(--text2);" onclick="closeModal('order-modal')">Cancel</button>`;
+  document.getElementById('order-modal').classList.add('open');
+}
+
+function saveOrderEdit(id) {
+  const o=orders.find(x=>x.id===id); if (!o) return;
+  const oldStatus=o.status;
+  o.customer=document.getElementById('eo-name').value||o.customer;
+  o.phone=document.getElementById('eo-phone').value||o.phone;
+  o.status=document.getElementById('eo-status').value;
+  o.notes=document.getElementById('eo-notes').value;
+  saveOrders();
+  logAction(`Order ${id} updated`,`Status: ${oldStatus} → ${o.status}`,'info','order');
+  closeModal('order-modal'); renderOrders();
+  showToast('Order '+id+' updated!','success');
+}
+
+function deleteOrder(id) {
+  const o=orders.find(x=>x.id===id);
+  if (!confirm('Delete order '+id+'?')) return;
+  orders=orders.filter(o=>o.id!==id); saveOrders();
+  logAction(`Order ${id} deleted`,o?o.customer:''  ,'danger','order');
+  renderOrders(); renderAdminDashboard();
+  showToast('Order deleted.','');
+}
+
+function openAddOrderModal() {
+  const sel=document.getElementById('ao-product');
+  sel.innerHTML=products.map(p=>`<option value="${p.id}">${p.name} – ₹${p.price.toLocaleString('en-IN')}</option>`).join('');
+  document.getElementById('add-order-modal').classList.add('open');
+}
+
+function saveNewOrder() {
+  const name=document.getElementById('ao-name').value.trim();
+  const phone=document.getElementById('ao-phone').value.trim();
+  if (!name||!phone) { showToast('Name and phone are required.','error'); return; }
+  const pid=parseInt(document.getElementById('ao-product').value);
+  const prod=products.find(p=>p.id===pid);
+  const qty=parseInt(document.getElementById('ao-qty').value)||1;
+  const newO={id:'MD-'+String(1000+orders.length+8),customer:name,phone,city:document.getElementById('ao-city').value||'N/A',product:prod.name,productId:pid,qty,amount:prod.price*qty,status:document.getElementById('ao-status').value,date:new Date().toISOString().split('T')[0],notes:document.getElementById('ao-notes').value};
+  orders.unshift(newO); saveOrders();
+  logAction(`New order created: ${newO.id}`,`${name} – ${prod.name} × ${qty}`,'success','order');
+  closeModal('add-order-modal'); renderOrders(); renderAdminDashboard();
+  showToast('New order '+newO.id+' created!','success');
+  ['ao-name','ao-phone','ao-city','ao-notes'].forEach(id=>{const el=document.getElementById(id);if(el) el.value='';});
+}
+
+function renderAdminProducts() {
+  const tbody=document.getElementById('admin-products-table'); if (!tbody) return;
+  const stockBadge=s=>s>10?`<span class="inv-stock-badge in-stock">In Stock (${s})</span>`:s>0?`<span class="inv-stock-badge low-stock">Low Stock (${s})</span>`:`<span class="inv-stock-badge out-stock">Out of Stock</span>`;
+  tbody.innerHTML=products.map(p=>{
+    const variants=p.variants||[];
+    const colorChips = variants.length
+      ? variants.map(v=>`<span title="${v.name}" style="display:inline-block;width:16px;height:16px;border-radius:50%;background:${v.color};border:1.5px solid var(--border);margin-right:3px;"></span>`).join('')
+      : '<span style="color:var(--text4);font-size:.78rem;">None</span>';
+    return `<tr>
+    <td><div style="width:52px;height:52px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#e3f4f4,#b2dada);display:flex;align-items:center;justify-content:center;border:1px solid var(--border);">
+      ${p.img?`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">`:`<span style="font-size:1.6rem;">${p.icon||'💧'}</span>`}
+    </div></td>
+    <td><strong>${p.name}</strong><br><span style="font-size:.75rem;color:var(--text4);">${p.img?(p.img.startsWith('http')?'🔗 URL image':'📁 File (device only)'):'No image'}</span></td>
+    <td style="text-transform:capitalize;">${catLabel(p.cat)}</td>
+    <td>₹${p.price.toLocaleString('en-IN')}</td>
+    <td>${p.orig?'₹'+p.orig.toLocaleString('en-IN'):'-'}</td>
+    <td>${colorChips}</td>
+    <td>${stockBadge(p.stock)}</td>
+    <td><button class="action-btn" onclick="editProductModal(${p.id})">Edit</button><button class="action-btn del" onclick="deleteProduct(${p.id})">Delete</button></td>
+  </tr>`;}).join('');
+}
+
+function openAddProductModal() {
+  document.getElementById('prod-modal-title').textContent='Add New Product';
+  document.getElementById('ap-edit-id').value='';
+  ['ap-name','ap-desc-short','ap-desc-full','ap-features','ap-icon','ap-img-url'].forEach(id=>{const el=document.getElementById(id);if(el) el.value='';});
+  document.getElementById('ap-price').value='';
+  document.getElementById('ap-orig').value='';
+  document.getElementById('ap-stock').value='10';
+  document.getElementById('ap-img-data').value='';
+  const preview=document.getElementById('ap-img-preview');
+  const urlPreview=document.getElementById('ap-url-preview');
+  const zone=document.getElementById('prod-img-upload-zone');
+  if (preview) { preview.src=''; preview.style.display='none'; }
+  if (urlPreview) { urlPreview.src=''; urlPreview.style.display='none'; }
+  if (zone) zone.classList.remove('has-image');
+  switchProdImgTab('url'); // default to URL tab
+  currentVariants = [];
+  renderVariantsList();
+  document.getElementById('add-product-modal').classList.add('open');
+}
+
+function editProductModal(id) {
+  const p=products.find(x=>x.id===id); if (!p) return;
+  document.getElementById('prod-modal-title').textContent='Edit Product – '+p.name;
+  document.getElementById('ap-edit-id').value=id;
+  document.getElementById('ap-name').value=p.name;
+  document.getElementById('ap-cat').value=p.cat;
+  document.getElementById('ap-price').value=p.price;
+  document.getElementById('ap-orig').value=p.orig||'';
+  document.getElementById('ap-stock').value=p.stock;
+  document.getElementById('ap-icon').value=p.icon||'';
+  document.getElementById('ap-desc-short').value=p.desc||'';
+  document.getElementById('ap-desc-full').value=p.descFull||'';
+  document.getElementById('ap-features').value=p.features||'';
+  document.getElementById('ap-img-data').value=p.img||'';
+  // Load image into right tab
+  const urlInput=document.getElementById('ap-img-url');
+  const urlPreview=document.getElementById('ap-url-preview');
+  const preview=document.getElementById('ap-img-preview');
+  const zone=document.getElementById('prod-img-upload-zone');
+  if (p.img && p.img.startsWith('http')) {
+    switchProdImgTab('url');
+    if (urlInput) urlInput.value=p.img;
+    if (urlPreview) { urlPreview.src=p.img; urlPreview.style.display='block'; }
+    if (preview) { preview.src=''; preview.style.display='none'; }
+    if (zone) zone.classList.remove('has-image');
+  } else if (p.img) {
+    switchProdImgTab('file');
+    if (preview) { preview.src=p.img; preview.style.display='block'; }
+    if (zone) zone.classList.add('has-image');
+    if (urlInput) urlInput.value='';
+    if (urlPreview) { urlPreview.src=''; urlPreview.style.display='none'; }
+  } else {
+    switchProdImgTab('url');
+    if (urlInput) urlInput.value='';
+    if (urlPreview) { urlPreview.src=''; urlPreview.style.display='none'; }
+    if (zone) zone.classList.remove('has-image');
+  }
+  currentVariants = JSON.parse(JSON.stringify(p.variants||[])).map(v=>({...v, imgTab: v.imgTab || (v.img && v.img.startsWith('http') ? 'url' : (v.img ? 'file' : 'url'))}));
+  renderVariantsList();
+  document.getElementById('add-product-modal').classList.add('open');
+}
+
+function saveProduct() {
+  const name=document.getElementById('ap-name').value.trim();
+  const price=parseInt(document.getElementById('ap-price').value);
+  if (!name||!price) { showToast('Name and price are required.','error'); return; }
+  const editId=parseInt(document.getElementById('ap-edit-id').value);
+  const cleanVariants = currentVariants.filter(v=>v.name && v.name.trim()).map(v=>({name:v.name.trim(),color:v.color||'#2ab8a8',img:(v.img||'').trim(),imgTab:v.imgTab||'url'}));
+  const data={
+    name, cat:document.getElementById('ap-cat').value, price,
+    orig:parseInt(document.getElementById('ap-orig').value)||null,
+    stock:parseInt(document.getElementById('ap-stock').value)||0,
+    icon:document.getElementById('ap-icon').value||'💧',
+    desc:document.getElementById('ap-desc-short').value,
+    descFull:document.getElementById('ap-desc-full').value,
+    features:document.getElementById('ap-features').value,
+    img:document.getElementById('ap-img-data').value||'',
+    variants:cleanVariants,
+    badge:''
+  };
+  if (editId) {
+    const idx=products.findIndex(p=>p.id===editId);
+    if (idx>=0) { data.badge = products[idx].badge || ''; products[idx]={...products[idx],...data}; }
+    logAction(`Product updated: ${name}`,`ID: ${editId} | Colours: ${cleanVariants.length}`,'info','product');
+  } else {
+    data.id=products.length?Math.max(...products.map(p=>p.id))+1:1;
+    products.push(data);
+    logAction(`New product added: ${name}`,`₹${price.toLocaleString('en-IN')} | Colours: ${cleanVariants.length}`,'success','product');
+  }
+  saveProducts();
+  closeModal('add-product-modal'); renderAdminProducts();
+  showToast('Product saved!','success');
+}
+
+function deleteProduct(id) {
+  const p=products.find(x=>x.id===id);
+  if (!confirm('Delete this product?')) return;
+  products=products.filter(p=>p.id!==id); saveProducts();
+  logAction(`Product deleted: ${p?p.name:id}`,''  ,'danger','product');
+  renderAdminProducts(); showToast('Product deleted.','');
+}
+
+function renderCustomers() {
+  const tbody=document.getElementById('customers-table'); if (!tbody) return;
+  const custMap={};
+  orders.forEach(o=>{
+    if (!custMap[o.phone]) custMap[o.phone]={name:o.customer,phone:o.phone,city:o.city,orders:0,spent:0,lastOrder:o.date};
+    custMap[o.phone].orders++;
+    if (o.status!=='cancelled') custMap[o.phone].spent+=o.amount;
+    if (o.date>custMap[o.phone].lastOrder) custMap[o.phone].lastOrder=o.date;
+  });
+  tbody.innerHTML=Object.values(custMap).map(c=>`<tr><td><strong>${c.name}</strong></td><td>${c.phone}</td><td>${c.city}</td><td>${c.orders}</td><td>₹${c.spent.toLocaleString('en-IN')}</td><td>${c.lastOrder}</td></tr>`).join('');
+}
+
+function renderServiceRequests() {
+  const tbody=document.getElementById('service-table'); if (!tbody) return;
+  tbody.innerHTML=serviceRequests.map(s=>`<tr>
+    <td><strong>${s.name}</strong></td><td>${s.phone}</td><td>${s.city}</td><td>${s.service}</td>
+    <td>${statusBadge(s.status)}</td><td>${s.date}</td>
+    <td><select class="status-select" onchange="updateSR('${s.id}',this.value)">
+      <option value="pending" ${s.status==='pending'?'selected':''}>Pending</option>
+      <option value="confirmed" ${s.status==='confirmed'?'selected':''}>Confirmed</option>
+      <option value="completed" ${s.status==='completed'?'selected':''}>Completed</option>
+      <option value="cancelled" ${s.status==='cancelled'?'selected':''}>Cancelled</option>
+    </select></td>
+  </tr>`).join('');
+}
+
+function updateSR(id,status) {
+  const sr=serviceRequests.find(x=>x.id===id);
+  if (sr) { const old=sr.status; sr.status=status; saveServices(); logAction(`Service ${id} updated`,`${sr.name} | ${old} → ${status}`,'info','service'); showToast('Updated!','success'); }
+}
+
+function renderInventory() {
+  const el=document.getElementById('inventory-grid'); if (!el) return;
+  const stockBadge=s=>s>10?`<span class="inv-stock-badge in-stock">In Stock</span>`:s>0?`<span class="inv-stock-badge low-stock">Low Stock</span>`:`<span class="inv-stock-badge out-stock">Out of Stock</span>`;
+  el.innerHTML=products.map(p=>`<div class="inv-card">
+    <div class="inv-img">${p.img?`<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">`:`<span style="font-size:1.8rem;">${p.icon}</span>`}</div>
+    <div class="inv-info"><div class="inv-name">${p.name}</div><div class="inv-stock">${stockBadge(p.stock)} — ${p.stock} units</div></div>
+  </div>`).join('');
+}
+
+function renderReports() {
+  const totalRev=orders.filter(o=>o.status!=='cancelled').reduce((a,b)=>a+b.amount,0);
+  const aov=orders.length?Math.round(totalRev/orders.length):0;
+  const delivered=orders.filter(o=>o.status==='delivered').length;
+  const repPct=orders.length?Math.round(delivered/orders.length*100):0;
+  setStat('rep-revenue','₹'+totalRev.toLocaleString('en-IN'));
+  setStat('rep-aov','₹'+aov.toLocaleString('en-IN'));
+  setStat('rep-repeat',repPct+'%');
+  const el=document.getElementById('top-products-report'); if (!el) return;
+  const prodSales={};
+  orders.forEach(o=>{if (!prodSales[o.product]) prodSales[o.product]=0; prodSales[o.product]+=o.qty;});
+  const sorted=Object.entries(prodSales).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const maxSale=sorted[0]?sorted[0][1]:1;
+  el.innerHTML=sorted.map(([name,qty])=>`<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem;">
+    <span style="font-size:.85rem;font-weight:600;color:var(--text2);min-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${name}</span>
+    <div style="flex:1;height:10px;background:var(--bg2);border-radius:5px;overflow:hidden;"><div style="width:${Math.round(qty/maxSale*100)}%;height:100%;background:linear-gradient(to right,#0a3d35,#2ab8a8);border-radius:5px;"></div></div>
+    <span style="font-size:.85rem;font-weight:700;color:var(--accent);min-width:30px;text-align:right;">${qty}</span>
+  </div>`).join('');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+  overlay.addEventListener('click',function(e){if(e.target===this) this.classList.remove('open');});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('open'));});
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+applyLogo();
+applySiteInfo();
+renderHomeProducts();
+renderHeroSlideshow();
+</script>
+</body>
+</html>
